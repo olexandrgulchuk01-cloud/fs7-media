@@ -4,8 +4,8 @@ from shortlib import *
 from PIL import ImageFilter
 from scipy.signal import butter, sosfilt
 
-FR = '/mnt/user-data/uploads/Desktop/генерація відео з книги і інформація і сервіси/Короткі ролики/кадри та озвучка/3 Відпустити/кадри/'
-VO = Q + '/v3.mp3'
+FR = os.environ['FRAMES'].rstrip('/') + '/'
+VO = os.environ['VOICE']
 DUR = 36.4
 # (frame, t0, t1, z0, z1, cx0, cy0, cx1, cy1, fx)
 SC = [(1, 0.0, 3.7, 1.10, 1.02, .5, .5, .5, .48, 'dust'),
