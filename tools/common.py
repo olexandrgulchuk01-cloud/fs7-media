@@ -2,7 +2,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
-ROOT = '/home/claude/v314'
+import os
+ROOT = os.environ.get('WORK', '/home/claude/work')
 
 F_SUB = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
 F_UI = '/usr/share/fonts/opentype/inter/Inter-Medium.otf'
