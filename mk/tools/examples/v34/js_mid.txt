@@ -1,0 +1,23 @@
+const CH=[['b','💰 Який у вас бюджет?',1.35],['u','до 50 000 ₴',1.6],['b','⏱ Коли потрібно?',1.85],['u','цього тижня',2.1],['b','🎯 Що саме треба?',2.35],['u','сайт + реклама',2.6]];
+const ROWS=[['Ім’я','Бюджет','Терміни','Що треба','Статус'],['Ірина','до 5 000 ₴','весна','консультація','❄️'],['Андрій','10 000 ₴','за місяць','лендінг','🌤'],['Олег','50 000 ₴','цього тижня','сайт + реклама','🔥']];
+const ASK='Бот питає бюджет, терміни й що треба. Відповіді — в Google Таблицю, а гарячих клієнтів — мені в Telegram.';
+const CODE=`function doPost(e) {
+  const msg = JSON.parse(e.postData.contents).message;
+  const lead = askQuestions(msg);   // бюджет · терміни · задача
+  sheet.appendRow(lead);            // → Google Таблиця
+  if (isHot(lead)) {                // великий бюджет + скоро
+    notify('🔥 Гарячий клієнт — дзвони!');
+  }
+}`;
+const CH6=[['☁️','без сервера',18.54],['💸','без оплат',19.3]];
+const PATH=['Таблиця','→','Розширення','→','Apps Script','→','Вставити','→','Розгорнути'];
+let TL=null;
+(function(){const pr=$('prog');while(pr.children.length>L.length)pr.removeChild(pr.lastChild);
+ const c=$('chat');CH.forEach((x,i)=>{const e=document.createElement('div');e.id='ch'+i;const u=x[0]=='u';e.style.cssText=`align-self:${u?'flex-end':'flex-start'};max-width:80%;padding:16px 22px;border-radius:24px;${u?'border-bottom-right-radius:6px;background:#2b5278':'border-bottom-left-radius:6px;background:#182533'};color:#fff;font:600 32px Montserrat;opacity:0`;e.textContent=x[1];c.appendChild(e);});
+ const g=$('grid');ROWS.forEach((r,i)=>{const row=document.createElement('div');row.id='rw'+i;row.style.cssText=`display:grid;grid-template-columns:1.1fr 1.3fr 1.4fr 1.7fr .9fr;border-bottom:1px solid #e0e0e0;${i==0?'background:#f1f3f4;font-weight:800':''}`;r.forEach((v,j)=>{const d=document.createElement('div');d.style.cssText='padding:20px 14px;border-right:1px solid #e0e0e0;white-space:nowrap;overflow:hidden';d.textContent=v;d.id=`c${i}_${j}`;row.appendChild(d);});g.appendChild(row);});
+ const c6=$('chips6');CH6.forEach((x,i)=>{const e=document.createElement('div');e.className='glass';e.id='c6'+i;e.style.cssText='position:relative;padding:16px 28px;font:800 38px Montserrat;opacity:0';e.innerHTML=`${x[0]} ${x[1]} <span style="color:#4ade80">✓</span>`;c6.appendChild(e);});
+ const p=$('path');PATH.forEach((x,i)=>{const e=document.createElement('div');e.id='pt'+i;if(x=='→'){e.style.cssText='font:900 36px Montserrat;color:#ff9a3c;opacity:0';}else{e.className='glass';e.style.cssText='position:relative;padding:12px 20px;font:800 28px Montserrat;opacity:0';}e.textContent=x;p.appendChild(e);});
+ const sp=$('steps');[['📲','Підпишись',23.68],['❤️','Постав лайк',24.6],['💬','Напиши коментар',25.3]].forEach((x,i)=>{const e=document.createElement('div');e.className='glass';e.id='sp'+i;e.style.cssText='position:relative;height:120px;display:flex;align-items:center;gap:28px;padding:0 34px;font-size:46px;font-weight:800;font-family:Montserrat';e.innerHTML=`<span style="font-size:60px">${x[0]}</span>${x[1]}<span id="spk${i}" style="margin-left:auto;font-size:50px;opacity:0">✅</span>`;sp.appendChild(e);});
+ try{gsap.registerPlugin(SplitText);const st=new SplitText('#bigt',{type:'chars'});TL=gsap.timeline({paused:true});
+  TL.set(st.chars,{opacity:0,y:90,rotationX:-80,transformPerspective:600},0).to(st.chars,{opacity:1,y:0,rotationX:0,duration:.5,ease:'back.out(2)',stagger:.05},11.6);}catch(e){console.log('gsap',e)}
+})();

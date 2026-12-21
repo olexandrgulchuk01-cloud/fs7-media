@@ -1,0 +1,31 @@
+
+function render(t){
+ $('dots').style.transform=`translateY(${(t*14)%44}px)`;
+ const N=L.length;for(let n=0;n<N;n++){const b=$('prog').children[n].firstChild;const a=L[n],e=n+1<N?L[n+1]:END;b.style.width=(seg(t,a,e)*100)+'%';}
+ const vis=(id,a,b)=>{const el=$(id);const i=a==0?1:seg(t,a,a+.14),o=1-seg(t,b-.12,b);el.style.opacity=(t>=a&&t<b)?Math.min(i,o):0;};
+ for(let n=0;n<N;n++)vis('s'+(n+1),L[n],n+1<N?L[n+1]:END+1);
+ let z=1+.012*Math.sin(t*.7),sx=0;for(const c of L.slice(1)){const p=seg(t,c,c+.3);if(t>=c&&t<c+.3){z+=.06*(1-eo(p));sx=(1-eo(p))*-60;}}
+ $('cam').style.transform=`translateX(${sx}px) scale(${z})`;
+ let fl=0;for(const c of L.slice(1)){if(t>=c&&t<c+.1)fl=.35*(1-seg(t,c,c+.1));}$('flash').style.opacity=fl;
+ liveBG(t); $('dust').style.opacity=t<L[1]?0:.85;
+ if(TL)TL.seek(t,false);
+ {const p=seg(t,0,1.3);$('caseimg').style.transform=`scale(${1.25-.18*eo(p)})`;const f=Math.max(0,1-Math.abs(t-.38)*3.2);$('caseflash').style.opacity=f;
+  $('sigtag').style.opacity=seg(t,.05,.3)*(1-seg(t,1.05,1.25));const q=seg(t,.4,.85);const sg=$('sig');sg.style.opacity=q;sg.style.transform=`translateY(${(1-eo(q))*520}px) scale(${.25+.75*eb(q)})`;}
+ {CH.forEach((x,i)=>pop($('ch'+i),t,x[2],.2,24));const h=seg(t,2.9,3.1);const hh=$('hot');hh.style.opacity=h;hh.style.transform=`rotate(-8deg) scale(${2.2-1.2*eo(h)})`;}
+ {pop($('h3'),t,3.75,.25,20);pop($('sheet'),t,3.8,.3,40);
+  for(let i=0;i<3;i++){const r=$('rw'+i);r.style.opacity=t<3.9+i*.08?0:1;}
+  const r3=$('rw3');const k=seg(t,6.3,6.75);r3.style.opacity=k;r3.style.transform=`translateY(${(1-eo(k))*-90}px)`;r3.style.background=t>6.75?`rgba(255,122,24,${.18+.1*Math.sin(t*6)})`:'#fff';
+  [[4.52,2],[5.24,3],[3.8,1]].forEach(()=>{});}
+ {const n=seg(t,8.6,8.95);const nf=$('notif');nf.style.opacity=n;nf.style.transform=`translateY(${(1-eo(n))*-140}px) translateX(${t>8.95&&t<9.6?Math.sin(t*60)*4:0}px)`;
+  const rg=$('ring');const q=((t-8.7)%1+1)%1;rg.style.opacity=t>8.7&&t<10.4?(1-q)*.8:0;rg.style.transform=`scale(${1+q*30})`;}
+ {pop($('ask'),t,12.9,.3,30);$('askt').textContent=ASK.slice(0,Math.floor(seg(t,13.3,16.2)*ASK.length));}
+ {pop($('code'),t,16.45,.3,30);$('codet').textContent=CODE.slice(0,Math.floor(seg(t,16.6,19.6)*CODE.length));
+  CH6.forEach((x,i)=>pop($('c6'+i),t,x[2],.3,20));PATH.forEach((x,i)=>pop($('pt'+i),t,20.1+i*.12,.25,14));
+  pop($('live'),t,22.7,.3,20);$('dot').style.boxShadow=`0 0 0 ${8+8*Math.sin(t*8)}px rgba(74,222,128,.25)`;}
+ {pop($('w0'),t,L[6],.25,20);const p=seg(t,L[6]+.1,L[6]+.45);$('w1').style.opacity=p;$('w1').style.transform=`scale(${1.6-.6*eb(p)})`;
+  [23.68,24.6,25.3].forEach((a,i)=>{pop($('sp'+i),t,a,.28,30);$('spk'+i).style.opacity=seg(t,a+.4,a+.6);});pop($('w9'),t,28.15,.3,30);}
+ let c=null;for(const x of CAP)if(t>=x[0])c=x;const ce=$('cap');
+ if(c&&c[1]&&t>=L[1]&&t<L[6]){ce.innerHTML=c[1];const q=seg(t,c[0],c[0]+.14);ce.style.opacity=q;ce.style.transform=`translateY(${(1-eo(q))*24}px) scale(${.92+.08*eb(q)})`;}else ce.style.opacity=0;
+}
+window.renderA=async t=>{render(t);await drawHero(t);};
+</script>

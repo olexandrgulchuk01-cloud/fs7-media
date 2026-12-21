@@ -1,0 +1,16 @@
+<script>
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));const seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);const eb=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function pop(el,t,a,d=.3,dy=40){const p=seg(t,a,a+d);el.style.opacity=p;el.style.transform=`scale(${.8+.2*eb(p)}) translateY(${(1-eo(p))*dy}px)`;}
+const L=window.LINES,END=window.END;
+const CAP=[[1.3, "нотатки й проєкти <b>розкидані скрізь</b>"], [3.74, "і Claude <b>нічого про них не знає?</b>"], [5.72, ""], [7.5, "на GitHub є <b>готова база знань</b>"], [10.08, "для <b>Obsidian і Claude Code</b>"], [11.74, "папки <b>вже розкладені</b>"], [16.46, "майстер налаштування"], [17.76, "сам <b>вивчить, як ти працюєш</b>"], [19.04, "і <b>перенесе старі нотатки</b>"], [20.7, "далі пишеш:"], [21.84, "<b>«допоможи подумати над ідеєю»</b>"], [23.72, "і Claude <b>шукає у твоїх же записах</b>"], [26.58, "<b>Підпишись</b>"], [27.34, "постав <b>лайк</b>"], [28.0, "напиши <b>коментар</b>"], [29.04, "і ти в розіграші <b>1000 ₴</b>"]];const CS=[[1.3, 5.6, "m_mind", 0.2, 850, 760], [5.6, 9.4, "m_present", 0.2, 850, 760], [9.4, 11.6, "m_point", 0.4, 850, 760], [11.6, 16.3, "m_count", 0.2, 850, 760], [16.3, 20.55, "m_talk", 0.3, 850, 760], [20.55, 24.5, "phone", 2.8, 850, 760], [24.5, 26.45, "m_important", 0.4, 850, 760], [26.45, 29.0, "m_wave", 2.0, 850, 760], [29.0, 31.9, "wow", 2.8, 850, 760]];
+const hero=$('hero');let cur='';
+async function drawHero(t){const i=CS.findIndex(h=>t>=h[0]&&t<h[1]);if(i<0){hero.style.opacity=0;return;}
+ const [a,b,clip,s0,cx,H]=CS[i];const s=Math.min(7.9,s0+(t-a));const f=Math.min(clip.startsWith('m_')?119:189,Math.floor(s*24));
+ const src=`fr/${clip}/${String(f).padStart(4,'0')}.png`;if(src!==cur){hero.src=src;cur=src;try{await hero.decode()}catch(e){}}
+ const k=H/785,w=504*k,hh=896*k;hero.style.width=w+'px';hero.style.height=hh+'px';const p=seg(t,a,a+.22);const pz=1+.06*(1-eo(p));const left=cx-252*k,top=1915-842*k;
+ hero.style.opacity=1;hero.style.transform=`translate(${left-(pz-1)*w/2}px,${top-(pz-1)*hh}px) scale(${pz})`;const g=$('hglow');g.style.left=(cx-260)+'px';g.style.top=(1915-H*.62-260)+'px';}
+
+
+
