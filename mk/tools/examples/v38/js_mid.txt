@@ -1,0 +1,14 @@
+const LS=[['🔥','Горить','#dc2626','#fff1ee',3,['💳 Рахунок №214 — оплатити до 30.12','👤 Ірина чекає відповіді 2 дні','📅 Зустріч перенесли на завтра']],['⏳','Почекає','#d97706','#fff8e8',9,['📰 Розсилка партнерів','📊 Звіт за грудень']],['🗑','Сміття','#6b7280','#f3f4f6',28,['🏷 Знижки −70% тільки сьогодні','📣 Реклама курсів']]];
+const MAILS=[['Банк','Рахунок №214 до оплати'],['Ірина','Коли буде пропозиція?'],['Shop','Знижки −70% тільки сьогодні'],['Олег','Переносимо зустріч'],['Курси','Стань програмістом за тиждень'],['Партнери','Грудневий дайджест'],['Сервіс','Ваш звіт готовий'],['Розсилка','Новорічні акції']];
+const IT3='Розбери вхідні: що горить, що почекає, а що сміття';
+const DR='Ірино, добрий день! Дякую, що чекали. Надсилаю пропозицію на січень — гляньте, будь ласка, коли буде зручно.';
+let TL=null;
+(function(){const pr=$('prog');while(pr.children.length>L.length)pr.removeChild(pr.lastChild);
+ const mk=(root,pre,full)=>LS.forEach((x,i)=>{const e=document.createElement('div');e.id=pre+i;e.style.cssText=`position:relative;background:${x[3]};color:#1d1b18;border-radius:28px;padding:20px 28px;box-shadow:0 30px 70px rgba(0,0,0,.5);border-left:12px solid ${x[2]}`;
+  e.innerHTML=`<div style="display:flex;align-items:center;gap:14px;font:900 36px Montserrat">${x[0]} ${x[1]}<span style="margin-left:auto;padding:4px 16px;border-radius:999px;background:${x[2]};color:#fff;font-size:28px">${x[4]}</span></div>`+x[5].slice(0,full?3:3).map((m,j)=>`<div id="${pre}${i}_${j}" style="font:600 28px Montserrat;margin-top:10px;color:#3a352f">${m}</div>`).join('');root.appendChild(e);});
+ mk($('lists1'),'l1_',1);mk($('lists4'),'l4_',1);
+ const m2=$('mails2');MAILS.forEach((x,i)=>{const e=document.createElement('div');e.id='m2_'+i;e.style.cssText='display:flex;gap:24px;padding:16px 36px;border-bottom:1px solid #ece5d8;font:600 28px Montserrat;opacity:0';e.innerHTML=`<span style="width:12px;height:12px;border-radius:50%;background:#1a73e8;margin-top:12px"></span><b style="width:170px">${x[0]}</b><span style="color:#5a5248">${x[1]}</span>`;m2.appendChild(e);});
+ const sp=$('steps');[['📲','Підпишись',21.75],['❤️','Постав лайк',22.5],['💬','Напиши коментар',23.35]].forEach((x,i)=>{const e=document.createElement('div');e.className='glass';e.id='sp'+i;e.style.cssText='position:relative;height:120px;display:flex;align-items:center;gap:28px;padding:0 34px;font-size:46px;font-weight:800;font-family:Montserrat';e.innerHTML=`<span style="font-size:60px">${x[0]}</span>${x[1]}<span id="spk${i}" style="margin-left:auto;font-size:50px;opacity:0">✅</span>`;sp.appendChild(e);});
+ try{gsap.registerPlugin(SplitText);const st=new SplitText('#h4',{type:'chars'});TL=gsap.timeline({paused:true});
+  TL.set(st.chars,{opacity:0,y:70,rotationX:-80,transformPerspective:600},0).to(st.chars,{opacity:1,y:0,rotationX:0,duration:.45,ease:'back.out(2)',stagger:.05},11.65);}catch(e){console.log('gsap',e)}
+})();
