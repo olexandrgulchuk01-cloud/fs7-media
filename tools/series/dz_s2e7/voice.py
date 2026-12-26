@@ -67,7 +67,7 @@ for k in A:
         bounds[i]=(lo,hi)
 GAP=0.2
 EXTRA={'N1':0.3,'N2b':0.3,'L1':0.3,'M1':0.7,'N3b':0.2,'N4':0.3,'N5':0.1,'B1':0.6,'N6b':0.2,'N7':0.3,'M2':0.9,'N9':0.2,'N10':0.1,'N11':0.2,'Y1':0.3,'L2':0.4,'N12b':0.2,'Y2':0.6,'N13':0.9,'N14':0.2,'N14b':0.9,'N15':0.2,'N15b':0.6}
-t=0.2; pieces=[]; sent=[]
+t=0.0; pieces=[]; sent=[]
 for i,(id_,who,k,a,b,txt,st) in enumerate(L):
     lo,hi=bounds[i]; sc=(1/1.06 if k=='nar' else 1.0); ia,ib=snap(k,a*sc,b*sc,lo*sc,hi*sc)
     seg=A[k][ia:ib]
