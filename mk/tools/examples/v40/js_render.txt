@@ -1,0 +1,32 @@
+function render(t){
+ $('dots').style.transform=`translateY(${(t*14)%44}px)`;
+ const N=L.length;for(let n=0;n<N;n++){const b=$('prog').children[n].firstChild;const a=L[n],e=n+1<N?L[n+1]:END;b.style.width=(seg(t,a,e)*100)+'%';}
+ const vis=(id,a,b)=>{const el=$(id);const i=a==0?1:seg(t,a,a+.14),o=1-seg(t,b-.12,b);el.style.opacity=(t>=a&&t<b)?Math.min(i,o):0;};
+ for(let n=0;n<N;n++)vis('s'+(n+1),L[n],n+1<N?L[n+1]:END+1);
+ let z=1+.012*Math.sin(t*.7),sx=0;for(const c of L.slice(1)){const p=seg(t,c,c+.3);if(t>=c&&t<c+.3){z+=.06*(1-eo(p));sx=(1-eo(p))*-60;}}
+ $('cam').style.transform=`translateX(${sx}px) scale(${z})`;
+ let fl=0;for(const c of L.slice(1)){if(t>=c&&t<c+.1)fl=.35*(1-seg(t,c,c+.1));}$('flash').style.opacity=fl;
+ liveBG(t);
+ if(TL)TL.seek(t,false);
+ /* s1: готова подія з першого кадру */
+ {const b=$('evb1');b.style.filter=`brightness(${1+.25*Math.max(0,Math.sin(t*5))})`;$('ev1').style.boxShadow=`0 50px 120px rgba(0,0,0,.6),0 0 0 ${3+2*Math.sin(t*6)}px rgba(255,138,42,.55)`;}
+ /* s2: листування */
+ {pop($('ch2'),t,5.05,.3,40);let k=0;CHAT.forEach((m,i)=>{const a=5.25+i*.33;pop($('m2_'+i),t,a,.2,20);if(t>=a)k++;});$('cnt2').textContent=k+' повідомлень';$('cnt2').style.transform=`scale(${1+.12*Math.max(0,Math.sin(t*9))*(k>4?1:0)})`;}
+ /* s3: запит */
+ {pop($('cl3'),t,8.6,.3,40);$('it3').textContent=IT3.slice(0,Math.floor(seg(t,9.9,12.3)*IT3.length));$('cur3').style.opacity=Math.sin(t*10)>0?1:0;
+  const s=$('snd3');s.style.background=t>12.35?'#e2671e':'#d8cfbf';s.style.transform=`scale(${t>12.4&&t<12.6?.85:1})`;}
+ /* s4: три календарі, сканування, спільне вікно */
+ {PEOPLE.forEach((p,i)=>p[2].forEach((b,j)=>pop($('b4_'+i+'_'+j),t,13.05+i*.25+j*.08,.25,20)));
+  const sc=$('scan4');const sp=seg(t,14.0,15.3);sc.style.opacity=(t>14&&t<15.5)?1:0;sc.style.top=(140+sp*8*90)+'px';
+  const f=$('free4');const fp=seg(t,15.0,15.35);f.style.opacity=fp;f.style.transform=`scale(${1+.08*(1-eb(fp))})`;f.style.boxShadow=`0 0 ${30+20*Math.sin(t*6)}px rgba(255,122,24,.6)`;}
+ /* s5: подія і запрошення */
+ {pop($('ev5'),t,17.0,.3,40);[18.35,18.85].forEach((a,i)=>{pop($('iv'+i),t,a,.28,30);$('ivk'+i).style.opacity=seg(t,a+.45,a+.65);});
+  const l=$('lnk5');const lp=seg(t,19.5,19.8);l.style.transform=`scale(${1+.08*Math.sin(Math.PI*lp)})`;l.style.boxShadow=t>19.5?'0 0 0 4px #2aabee':'none';}
+ /* s6 */
+ {pop($('w0'),t,L[5],.25,20);const p=seg(t,L[5]+.1,L[5]+.45);$('w1').style.opacity=p;$('w1').style.transform=`scale(${1.6-.6*eb(p)})`;
+  [23.02,23.78,24.64].forEach((a,i)=>{pop($('sp'+i),t,a,.28,30);$('spk'+i).style.opacity=seg(t,a+.4,a+.6);});pop($('w8'),t,25.3,.3,20);pop($('w9'),t,25.9,.3,30);}
+ let c=null;for(const x of CAP)if(t>=x[0])c=x;const ce=$('cap');
+ if(c&&c[1]&&t<L[5]){ce.innerHTML=c[1];const q=seg(t,c[0],c[0]+.14);ce.style.opacity=q;ce.style.transform=`translateY(${(1-eo(q))*24}px) scale(${.92+.08*eb(q)})`;}else ce.style.opacity=0;
+}
+window.renderA=async t=>{render(t);await drawHero(t);};
+</script>
