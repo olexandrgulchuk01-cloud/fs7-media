@@ -21,7 +21,7 @@ def run(name):
         im=Image.fromarray(rgba,'RGBA').resize((OW,OH),Image.LANCZOS)
         im.save(f'{out}/{i:04d}.png',compress_level=1)
         if i==0:
-            A=np.array(im)[...,3]; ys,xs=np.where(A>128); stats=(xs.min(),xs.max(),ys.min(),ys.max())
+            al=np.array(im)[...,3]; ys,xs=np.where(al>128); stats=(xs.min(),xs.max(),ys.min(),ys.max())
         i+=1
     p.wait(); print(name,i,'frames',stats)
 for n in sys.argv[1:]: run(n)
