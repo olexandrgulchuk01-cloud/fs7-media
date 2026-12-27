@@ -1,0 +1,18 @@
+const IT2='8 гостей, двоє не їдять м’яса, бюджет 4000 ₴';
+let TL=null;
+const MENU=['🥗 Олів’є','🦆 Качка з яблуками','🥕 Запечені овочі 🌱','🥗 Салат з буряком 🌱','🍰 Тірамісу'];
+const LIST=[['🥕 Овочі','картопля 2 кг · морква 1 кг · буряк 1 кг',14.7],['🥩 М’ясо','качка 2,5 кг',15.0],['🧀 Молочне','маскарпоне 500 г · яйця 15',15.3],['🫙 Бакалія','горошок 2 · майонез · печиво',15.6]];
+const RC=[['Овочі','420 ₴'],['Качка','1 350 ₴'],['Молочне','640 ₴'],['Бакалія','510 ₴'],['Фрукти й напої','940 ₴']];
+const TLN=[['13:00','🦆 качку — в духовку'],['15:00','🥕 овочі й буряк — запекти'],['16:30','🥗 салати'],['18:30','🍰 тірамісу з холодильника — подача']];
+(function(){const pr=$('prog');while(pr.children.length>L.length)pr.removeChild(pr.lastChild);
+ const m1=$('m1');MENU.forEach(x=>m1.insertAdjacentHTML('beforeend',`<div>${x}</div>`));
+ const b1=$('b1');['🥕 Овочі 420 ₴','🥩 Качка 1 350 ₴','🧀 Молочне 640 ₴','🫙 Бакалія 510 ₴','🍊 Напої, фрукти 940 ₴'].forEach(x=>b1.insertAdjacentHTML('beforeend',`<div>${x}</div>`));
+ const ch=$('ch2');[['8 гостей',7.2],['🌱 2 без м’яса',8.3],['💰 4000 ₴',9.7]].forEach((x,i)=>{ch.insertAdjacentHTML('beforeend',`<div id="ch2_${i}" class="chip" style="font-size:30px;padding:12px 22px;background:#fff1e3;border-color:#f3c79c;color:#b4531a;opacity:0">✓ ${x[0]}</div>`);});
+ const m3=$('m3');MENU.forEach((x,i)=>m3.insertAdjacentHTML('beforeend',`<div id="m3_${i}" style="font-size:32px;padding:22px 18px;border-radius:18px;background:#fff;border:2px solid #e8e0d2;opacity:0">${x}</div>`));
+ const l3=$('l3');LIST.forEach((x,i)=>l3.insertAdjacentHTML('beforeend',`<div id="l3_${i}" style="padding:14px 18px;border-radius:18px;background:#fff;border:2px solid #e8e0d2;opacity:0"><div style="font:900 28px Montserrat;color:#e2671e">${x[0]}</div><div style="margin-top:4px;font:600 24px Inter;color:#4a443d">${x[1]}</div><div id="q3_${i}" style="margin-top:6px;font:800 22px Montserrat;color:#1d7a45;opacity:0">✓ пораховано на 8</div></div>`));
+ const rl=$('rl4');RC.forEach((x,i)=>rl.insertAdjacentHTML('beforeend',`<div class="ln" id="rl4_${i}" style="opacity:0"><span>${x[0]}</span><span>${x[1]}</span></div>`));
+ const tl=$('tl5');TLN.forEach((x,i)=>tl.insertAdjacentHTML('beforeend',`<div class="glass" id="tl5_${i}" style="position:relative;height:130px;display:flex;align-items:center;gap:28px;padding:0 34px;opacity:0"><span style="font:900 46px Montserrat;color:#ffb066;width:150px">${x[0]}</span><span style="font:800 36px Montserrat;color:#fff">${x[1]}</span></div>`));
+ const sp=$('steps');[['📲','Підпишись',24.34],['❤️','Постав лайк',25.2],['💬','Напиши коментар',26.24]].forEach((x,i)=>{const e=document.createElement('div');e.className='glass';e.id='sp'+i;e.style.cssText='position:relative;height:120px;display:flex;align-items:center;gap:28px;padding:0 34px;font-size:46px;font-weight:800;font-family:Montserrat';e.innerHTML=`<span style="font-size:60px">${x[0]}</span>${x[1]}<span id="spk${i}" style="margin-left:auto;font-size:50px;opacity:0">✅</span>`;sp.appendChild(e);});
+ try{gsap.registerPlugin(SplitText);const st=new SplitText('#h5',{type:'chars'});TL=gsap.timeline({paused:true});
+  TL.set(st.chars,{opacity:0,y:70,rotationX:-80,transformPerspective:600},0).to(st.chars,{opacity:1,y:0,rotationX:0,duration:.45,ease:'back.out(2)',stagger:.03},19.75);}catch(e){console.log('gsap',e)}
+})();

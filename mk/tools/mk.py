@@ -83,7 +83,7 @@ def cmd_new(a):
 def voice(d, raw):
     shutil.copy(raw, d / 'raw.mp3')
     sh(['ffmpeg', '-v', 'error', '-y', '-i', str(d / 'raw.mp3'), '-af',
-        'silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-45dB:stop_silence=0.16,atempo=1.12',
+        'silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-45dB:stop_silence=0.16,atempo=1.1',
         str(d / 'voice.mp3')])
     sh([sys.executable, str(d / 'stt.py'), str(d / 'voice.mp3'), 'small', 'uk'], cwd=d)
 
