@@ -4,19 +4,27 @@
 
 | Дата публ. (NY) | Тема | Гачок | Мережа | 24–48 год | 72 год | 7 днів | 14 днів | 30 днів | Динаміка |
 |---|---|---|---|---|---|---|---|---|---|
-| 23.12 12:00 | Сир у піці тягнеться | Stretch, Stretch… SPLAT! | Instagram | 222 / 41,3% / 7,8 с | 222 (64 год) | — | — | — | |
+| 23.12 12:00 | Сир у піці тягнеться | Stretch, Stretch… SPLAT! | Instagram | 222 / 41,3% / 7,8 с | 222 (64 год), 222 (88 год) | — | — | — | |
 | 23.12 12:00 | Сир у піці тягнеться | Stretch, Stretch… SPLAT! | TikTok | 3 / — / н/д | 4 (64 год) | — | — | — | |
 | 23.12 12:00 | Сир у піці тягнеться | Stretch, Stretch… SPLAT! | YouTube | н/д | 2 / сер. 2 с (64 год) | — | — | — | |
-| 23.12 18:00 | Рожеве кільце-пончик | Where Did the Pink Ring Go? | Instagram | 160 / 53,6% / 5,6 с | 160 (58 год) | — | — | — | |
+| 23.12 18:00 | Рожеве кільце-пончик | Where Did the Pink Ring Go? | Instagram | 160 / 53,6% / 5,6 с | 160 (58 год), 160 (82 год) | — | — | — | |
 | 23.12 18:00 | Рожеве кільце-пончик | Where Did the Pink Ring Go? | TikTok | 2 / — / н/д | 2 (58 год) | — | — | — | |
 | 23.12 18:00 | Рожеве кільце-пончик | Where Did the Pink Ring Go? | YouTube | н/д | 2 / сер. 6 с (58 год) | — | — | — | |
-| 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | Instagram | 76 / 57,6% / 4,3 с (16 год) | — | — | — | — | |
-| 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | TikTok | 401 / — / н/д, 15 лайків (16 год) | — | — | — | — | вибух бренду |
-| 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | YouTube | н/д (16 год) | — | — | — | — | |
-| 25.12 18:00 | Why Is My Shadow Shivering? | — | усі | немає в аналітиці й черзі | — | — | — | — | не вийшов? |
+| 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | Instagram | 76 / 57,6% / 4,3 с (16 год); 143 / 61,2% / 4,1 с (40 год) | — | — | — | — | ⬆ +88% |
+| 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | TikTok | 401, 15 лайків (16 год); 540, 17 лайків (40 год) | — | — | — | — | вибух бренду, ⬆ +35% |
+| 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | YouTube | н/д (40 год) | — | — | — | — | |
+| 25.12 18:00 | Шарф і очі в снігу (Why Is My Shadow Shivering?) | Two tiny eyes blink in the snow | Instagram | 117 / 60,2% / 4,4 с (34 год) | — | — | — | — | слабкий гачок |
+| 25.12 18:00 | Шарф і очі в снігу | Two tiny eyes blink in the snow | TikTok | 386, 17 лайків (34 год) | — | — | — | — | вибух (3,3×) |
+| 25.12 18:00 | Шарф і очі в снігу | Two tiny eyes blink in the snow | YouTube | н/д (34 год) | — | — | — | — | |
+| 26.12 12:00 | Місяць-печиво (10 с) | Pip takes a bite, and the moon loses a piece! | Instagram | 266 / 46,7% / 7,3 с (15 год, рано) | — | — | — | — | найкращий старт IG |
+| 26.12 12:00 | Місяць-печиво (10 с) | Pip takes a bite, and the moon loses a piece! | TikTok | 116, 1 лайк (15 год, рано) | — | — | — | — | |
+| 26.12 12:00 | Місяць-печиво (10 с) | Pip takes a bite, and the moon loses a piece! | YouTube | н/д | — | — | — | — | |
+| 26.12 18:00 | One, Two… BOING! | — | усі | н/д (10 год) | — | — | — | — | дані ще не прийшли |
 
 ## Підписники
 | Дата | Instagram | TikTok | YouTube |
 |---|---|---|---|
 | 24.12 | 0 | 0 | 0 |
 | 25.12 | 0 | 0 | 0 |
+| 26.12 | 0 | 0 | 0 |
+| 27.12 | 0 | 0 | 0 |
