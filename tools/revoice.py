@@ -1,7 +1,7 @@
 # usage: revoice.py <old_script.py> <voice.mp3> <workdir> <outname>
 import sys,os,re,json,subprocess,numpy as np
 from scipy.io import wavfile
-old_py,voice,wd,outname=sys.argv[1:5]; os.makedirs(wd,exist_ok=True)
+old_py,voice,wd,outname=sys.argv[1:5]; old_py=os.path.abspath(old_py); os.makedirs(wd,exist_ok=True)
 sh=lambda *a: subprocess.run(list(a),check=True,capture_output=True)
 sh('ffmpeg','-y','-i',voice,'-ar','48000','-ac','1',f'{wd}/raw.wav')
 # compress silences > 0.55 s to 0.5 s
@@ -22,10 +22,15 @@ wavfile.write(f'{wd}/v.wav',sr,y)
 sh('ffmpeg','-y','-i',f'{wd}/v.wav','-c:a','libmp3lame','-q:a','2',f'{wd}/voice.mp3')
 sh('ffmpeg','-y','-i',f'{wd}/v.wav','-ar','16000',f'{wd}/v16.wav')
 from faster_whisper import WhisperModel
-m=WhisperModel('small',compute_type='int8')
+m=WhisperModel(os.environ.get('WHISPER','small'),compute_type='int8')
 _,z=wavfile.read(f'{wd}/v16.wav'); z=(z/32768).astype(np.float32)
 segs,_=m.transcribe(z,language='uk',word_timestamps=True,beam_size=5)
 W=[(w.start,w.end,w.word.strip()) for s in segs for w in s.words if re.search(r'\w',w.word)]
+_M=[]
+for w in W:
+    if _M and _M[-1][2].lower().strip('.,')=='не' and w[2].lower().startswith('має'): _M[-1]=(_M[-1][0],w[1],'немає'); continue
+    _M.append(w)
+W=_M
 text=' '.join(w[2] for w in W); open(f'{wd}/whisper.txt','w').write(text)
 # silences in new voice to snap word starts
 r=subprocess.run(['ffmpeg','-i',f'{wd}/v.wav','-af','silencedetect=n=-38dB:d=0.2','-f','null','-'],capture_output=True,text=True).stderr
