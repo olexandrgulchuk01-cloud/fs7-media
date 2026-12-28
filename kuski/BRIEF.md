@@ -85,6 +85,9 @@ _(наступне оновлення 28.12; останнє — 25.12, vidIQ, в
 7. **Ескалація навколо одного предмета з поверненням у старт** — три звірята б'ються за горошок, кожен гег скидається на початок (петля), біт з 0 с, без слів. 12,1 млн (8×). Добре лягає на 60+ с для TikTok: 4 ескалації одного предмета.
 
 ## ОТК
+**Контроль якості 28.12 07:20 (Київ), черга 28–30.12 NY (6 роликів: «Which Color Goes Here?», «Who Made Those Giant Tracks?», «Which Apple Can Fly?», «A Pillow for a Sleepy Cloud», «Did That Snowball Just Blink?», «Pop, Pop… Quack!»):**
+- **не виправлено (жорстка вимога), 7-й запуск поспіль:** обкладинки немає в жодному з 6 (`videoThumbnailUrl` і `videoCoverMilliseconds` порожні); позначка ШІ `false` (IG `isAiGenerated`, YT `isAiGeneratedContent`), TikTok `isAigc` не вказано; YouTube `type: "video"` → `"short"`.
+- **не перевірено:** довжину й перший кадр — медіа Metricool з хмари недоступне, `kuski/inbox/` порожній. Поклади відео або посилання в `kuski/inbox/`.
 **Контроль якості 27.12 16:50 (Київ), черга 27–28.12 NY (4 ролики: «Can Green Fly?», «One Umbrella, Two Friends», «Which Color Goes Here?», «Who Made Those Giant Tracks?»):**
 - **не виправлено (жорстка вимога), 6-й запуск поспіль:** обкладинки немає в жодному з 4 (`videoThumbnailUrl` і `videoCoverMilliseconds` порожні); позначка ШІ `false` (IG `isAiGenerated`, YT `isAiGeneratedContent`), TikTok `isAigc` не вказано; YouTube `type: "video"` → `"short"`.
 - **не перевірено:** довжину й перший кадр — медіа Metricool з хмари недоступне, `kuski/inbox/` порожній.
