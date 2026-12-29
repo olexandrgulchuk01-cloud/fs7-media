@@ -84,6 +84,10 @@ _(28.12, vidIQ, вибухи Instagram/TikTok за 21–28.12, мультики 
 _Попередній радар (25.12): малий герой проти великого серією віньєток; SFX-удар у 0–1 с; мікроскетч для дорослих «Send this to…»; «Part N»; текст, що призначає ролі; «WAIT FOR…»; ескалація навколо одного предмета._
 
 ## ОТК
+**Контроль якості 29.12 07:00 (Київ), черга 29–31.12 NY (6 роликів: «Which Apple Can Fly?», «A Pillow for a Sleepy Cloud», «Did That Snowball Just Blink?», «Pop, Pop… Quack!», «Why Did the Popcorn Say Baa?», «Blink Twice, Pip!»):**
+- **не виправлено (жорстка вимога), 10-й запуск поспіль:** обкладинки немає в жодному з 6 (`videoThumbnailUrl` і `videoCoverMilliseconds` порожні); позначка ШІ `false` у 4 з 6 (є лише в двох 31.12), TikTok `isAigc` не вказано ніде. Перший пост — сьогодні 12:00 NY: виправ хоча б його.
+- **виправити:** 30.12 18:00 «Pop, Pop… Quack!» і 31.12 12:00 «Why Did the Popcorn Say Baa?» — однакове відкриття «Pop, pop…» поспіль (6-те нагадування).
+- **не перевірено:** довжину й перший кадр — медіа Metricool з хмари недоступне, `kuski/inbox/` порожній. Поклади відео або посилання в `kuski/inbox/`.
 **Контроль якості 28.12 16:55 (Київ), черга 28–30.12 NY (6 роликів: «Which Color Goes Here?», «Who Made Those Giant Tracks?», «Which Apple Can Fly?», «A Pillow for a Sleepy Cloud», «Did That Snowball Just Blink?», «Pop, Pop… Quack!»):**
 - **не виправлено (жорстка вимога), 9-й запуск поспіль:** обкладинки немає в жодному з 6 (`videoThumbnailUrl` і `videoCoverMilliseconds` порожні); позначка ШІ `false` (IG `isAiGenerated`, YT `isAiGeneratedContent`), TikTok `isAigc` не вказано; YouTube `type: "video"` → `"short"`. Перший пост — уже сьогодні о 12:00 NY: виправ хоча б його.
 - **не перевірено:** довжину й перший кадр — медіа Metricool з хмари недоступне. Поклади відео або посилання в `kuski/inbox/`.
