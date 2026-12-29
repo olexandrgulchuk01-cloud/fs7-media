@@ -11,19 +11,23 @@
 | 23.12 18:00 | Рожеве кільце-пончик | Where Did the Pink Ring Go? | TikTok | 2 / — / н/д | 2 (58 год), 3 (106 год) | — | — | — | |
 | 23.12 18:00 | Рожеве кільце-пончик | Where Did the Pink Ring Go? | YouTube | н/д | 2 / сер. 6 с (58 год) | — | — | — | |
 | 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | Instagram | 76 / 57,6% / 4,3 с (16 год); 143 / 61,2% / 4,1 с (40 год) | 143 / 61,2% / 4,1 с (64 год) | — | — | — | ⬆ +88% |
-| 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | TikTok | 401, 15 лайків (16 год); 540, 17 лайків (40 год) | 541 (64 год) | — | — | — | вибух бренду, ⬆ +35% |
+| 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | TikTok | 401, 15 лайків (16 год); 540, 17 лайків (40 год) | 541 (64 год), 541 (88 год) | — | — | — | вибух бренду, ⬆ +35% |
 | 25.12 12:00 | Стук під льодом (10 с) | Pip taps the ice. Something taps back! | YouTube | н/д (40 год) | — | — | — | — | |
 | 25.12 18:00 | Шарф і очі в снігу (Why Is My Shadow Shivering?) | Two tiny eyes blink in the snow | Instagram | 117 / 60,2% / 4,4 с (34 год) | 117 / 60,2% / 4,4 с (58 год) | — | — | — | слабкий гачок |
-| 25.12 18:00 | Шарф і очі в снігу | Two tiny eyes blink in the snow | TikTok | 386, 17 лайків (34 год) | 392 (58 год) | — | — | — | вибух (3,3×) |
+| 25.12 18:00 | Шарф і очі в снігу | Two tiny eyes blink in the snow | TikTok | 386, 17 лайків (34 год) | 392 (58 год); 425, 18 лайків (82 год) | — | — | — | вибух (3,8×), ⬆ +8% |
 | 25.12 18:00 | Шарф і очі в снігу | Two tiny eyes blink in the snow | YouTube | н/д (34 год) | — | — | — | — | |
-| 26.12 12:00 | Місяць-печиво (10 с) | Pip takes a bite, and the moon loses a piece! | Instagram | 266 / 46,7% / 7,3 с (15 год); **477 / 45,6% / 7,2 с (40 год)** | — | — | — | — | вибух 3,3×, ⬆ +79% |
-| 26.12 12:00 | Місяць-печиво (10 с) | Pip takes a bite, and the moon loses a piece! | TikTok | 116 (15 год); 119, 2 лайки (40 год) | — | — | — | — | стоп на ~120 |
-| 25–27.12 | 6 роликів (11 с) | — | YouTube | 0–2 перегляди кожен (vidIQ, 28.12) | — | — | — | — | YouTube не роздає |
-| 26.12 18:00 | Піаніно (One, Two… BOING!) | Two piano keys make Pip hop | Instagram | 131 / 75,5% / 2,9 с (34 год) | — | — | — | — | слабкий гачок (найгірший skip) |
-| 26.12 18:00 | Піаніно (One, Two… BOING!) | Two piano keys make Pip hop | TikTok | 104, 1 лайк (34 год) | — | — | — | — | нижче медіани |
-| 27.12 12:00 | Фарби (Can Green Fly?) | Yellow paint meets blue | Instagram | 141 / 51,0% / 9,9 с (16 год, рано) | — | — | — | — | найкращий сер. час |
-| 27.12 12:00 | Фарби (Can Green Fly?) | Yellow paint meets blue | TikTok | 118, 4 лайки (16 год, рано) | — | — | — | — | |
-| 27.12 18:00 | Парасолька (One Umbrella, Two Friends) | First one friend gets wet | TikTok | 14 (10 год, рано) | — | — | — | — | IG ще н/д |
+| 26.12 12:00 | Місяць-печиво (10 с) | Pip takes a bite, and the moon loses a piece! | Instagram | 266 / 46,7% / 7,3 с (15 год); **477 / 45,6% / 7,2 с (40 год)** | 480 / 45,3% / 7,2 с (64 год) | — | — | — | вибух 3,3×, ⬆ +79% |
+| 26.12 12:00 | Місяць-печиво (10 с) | Pip takes a bite, and the moon loses a piece! | TikTok | 116 (15 год); 119, 2 лайки (40 год) | 120 (64 год) | — | — | — | стоп на ~120 |
+| 23–28.12 | 10 Shorts (9–11 с) | — | YouTube | 0–2 перегляди кожен (vidIQ, 28.12); 29.12: разом 19, 4 останні — 0 | — | — | — | — | YouTube не роздає |
+| 26.12 18:00 | Піаніно (One, Two… BOING!) | Two piano keys make Pip hop | Instagram | 131 / 75,5% / 2,9 с (34 год) | 131 / 75,5% / 2,9 с (58 год) | — | — | — | слабкий гачок (найгірший skip) |
+| 26.12 18:00 | Піаніно (One, Two… BOING!) | Two piano keys make Pip hop | TikTok | 104, 1 лайк (34 год) | 105 (58 год) | — | — | — | нижче медіани |
+| 27.12 12:00 | Фарби (Can Green Fly?) | Yellow paint meets blue | Instagram | 141 / 51,0% / 9,9 с (16 год); 148 / 51,9% / 9,6 с (40 год) | — | — | — | — | найкращий сер. час |
+| 27.12 12:00 | Фарби (Can Green Fly?) | Yellow paint meets blue | TikTok | 118, 4 лайки (16 год); 124 (40 год) | — | — | — | — | стоп |
+| 27.12 18:00 | Парасолька (One Umbrella, Two Friends) | First one friend gets wet | TikTok | 14 (10 год); 87, 4 лайки (34 год) | — | — | — | — | нижче медіани |
+| 27.12 18:00 | Парасолька (One Umbrella, Two Friends) | First one friend gets wet | Instagram | 121 / 67,7% / 3,7 с (34 год) | — | — | — | — | слабкий гачок |
+| 28.12 12:00 | Поїзд-патерн (Which Color Goes Here?) | Yellow, blue, yellow… Help finish the pattern | Instagram | 150 / 59,4% / 5,7 с (16 год, рано) | — | — | — | — | |
+| 28.12 12:00 | Поїзд-патерн (Which Color Goes Here?) | те саме | TikTok | 88, 3 лайки (16 год, рано) | — | — | — | — | |
+| 28.12 18:00 | Сліди (Who Made Those Giant Tracks?) | Three big stomps in the snow | TikTok | 11 (10 год, рано) | — | — | — | — | IG ще н/д |
 
 ## Підписники
 | Дата | Instagram | TikTok | YouTube |
@@ -33,3 +37,4 @@
 | 26.12 | 0 | 0 | 0 |
 | 27.12 | 0 | 0 | 0 |
 | 28.12 | 0 | 1 | 0 |
+| 29.12 | 0 | 2 | 0 |
