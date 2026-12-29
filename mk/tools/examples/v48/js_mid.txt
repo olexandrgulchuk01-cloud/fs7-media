@@ -1,0 +1,13 @@
+let TL=null;
+const SL=[['🏷','Кава в офіс за 15 хв','Заголовок'],['😩','Черги о 9:00','Проблема'],['📊','1 200 офісів поруч','Цифри'],['☕','Підписка на каву','Рішення'],['⚙️','Як це працює','Процес'],['🗓','План на 3 місяці','План'],['💰','Бюджет: 85 000 ₴','Бюджет'],['✅','Старт у лютому','Висновок']];
+const HL={0:10.78,1:11.8,2:12.7,5:13.42,7:14.22};
+const TX='«…презентація про доставку кави в офіс… ну, проблема — черги зранку… ринок десь тисяча двісті офісів… план на три місяці…»';
+function deck(id,big){const el=$(id);let h='';SL.forEach((s,i)=>{h+=`<div id="${id}_${i}" style="position:relative;height:${big?150:138}px;border-radius:18px;background:${i==0?'linear-gradient(135deg,#ff9a3c,#e2671e)':'#fff'};border:2px solid ${i==0?'#e2671e':'#e8e0d2'};padding:16px 20px;box-shadow:0 8px 22px rgba(0,0,0,.12)"><div style="font:800 22px Montserrat;color:${i==0?'#fff':'#b4531a'}">${i+1} · ${s[2]}</div><div style="margin-top:10px;font:800 30px Montserrat;line-height:1.1;color:${i==0?'#fff':'#1d1b18'}">${s[0]} ${s[1]}</div></div>`;});el.innerHTML=h;}
+(function(){const pr=$('prog');while(pr.children.length>L.length)pr.removeChild(pr.lastChild);
+ deck('d1');
+ const wv=$('wv2');for(let i=0;i<34;i++){const b=document.createElement('i');b.id='wb'+i;b.style.cssText=`flex:1;border-radius:4px;background:#e2671e;height:${18+Math.round(50*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6)))}px;opacity:.25`;wv.appendChild(b);}
+ const g3=$('g3');SL.forEach((s,i)=>{g3.insertAdjacentHTML('beforeend',`<div class="glass" id="c3_${i}" style="position:relative;height:168px;padding:18px 22px;opacity:0"><div style="font:800 24px Montserrat;color:#ffb066">${i+1} · ${s[2]}</div><div style="margin-top:10px;font:800 32px Montserrat;color:#fff;line-height:1.1">${s[0]} ${s[1]}</div></div>`);});
+ const n4=$('n4');[['1 200','офісів'],['40%','без кухні'],['9:00','пік черг']].forEach((x,i)=>{n4.insertAdjacentHTML('beforeend',`<div id="n4_${i}" style="flex:1;border-radius:18px;background:rgba(255,255,255,.1);padding:18px;opacity:0"><div style="font:900 52px Montserrat;color:#ffb066">${x[0]}</div><div style="font:600 26px Inter;opacity:.85">${x[1]}</div></div>`);});
+ try{gsap.registerPlugin(SplitText);const st=new SplitText('#h3',{type:'chars'});TL=gsap.timeline({paused:true});
+  TL.set(st.chars,{opacity:0,y:70,rotationX:-80,transformPerspective:600},0).to(st.chars,{opacity:1,y:0,rotationX:0,duration:.45,ease:'back.out(2)',stagger:.03},8.6);}catch(e){console.log('gsap',e)}
+})();
