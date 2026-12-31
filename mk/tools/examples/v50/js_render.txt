@@ -1,0 +1,29 @@
+function render(t){
+ $('dots').style.transform=`translateY(${(t*14)%44}px)`;
+ const N=L.length;for(let n=0;n<N;n++){const b=$('prog').children[n].firstChild;const a=L[n],e=n+1<N?L[n+1]:END;b.style.width=(seg(t,a,e)*100)+'%';}
+ const vis=(id,a,b)=>{const el=$(id);const i=a==0?1:seg(t,a,a+.14),o=1-seg(t,b-.12,b);el.style.opacity=(t>=a&&t<b)?Math.min(i,o):0;};
+ for(let n=0;n<N;n++)vis('s'+(n+1),L[n],n+1<N?L[n+1]:END+1);
+ let z=1+.012*Math.sin(t*.7),sx=0;for(const c of L.slice(1)){const p=seg(t,c,c+.3);if(t>=c&&t<c+.3){z+=.06*(1-eo(p));sx=(1-eo(p))*-60;}}
+ $('cam').style.transform=`translateX(${sx}px) scale(${z})`;
+ let fl=0;for(const c of L.slice(1)){if(t>=c&&t<c+.1)fl=.35*(1-seg(t,c,c+.1));}$('flash').style.opacity=fl;
+ liveBG(t);
+ if(TL)TL.seek(t,false);
+ /* s1: готовий календар з першого кадру */
+ {$('bd1').style.transform=`scale(${1+.05*Math.sin(t*5)})`;const k=Math.floor(t*2)%6;for(let i=0;i<6;i++){$('cal1_'+i).style.transform=i==k?'scale(1.06)':'';$('cal1_'+i).style.boxShadow=i==k?'0 0 0 4px #fff,0 12px 26px rgba(0,0,0,.3)':'0 8px 20px rgba(0,0,0,.18)';}}
+ /* s2: запис наради -> протокол */
+ {pop($('cl2'),t,4.54,.3,40);pop($('au2'),t,4.8,.3,20);pop($('pr2'),t,6.48,.3,30);for(let i=0;i<6;i++)pop($('r2_'+i),t,6.8+i*.35,.25,14);}
+ /* s3: календар порожній, замок */
+ {pop($('c3'),t,9.5,.3,40);const p=seg(t,11.8,12.2);$('lk3').style.opacity=p;$('lk3').style.transform=`scale(${1.4-.4*eb(p)}) rotate(${-3*Math.sin(t*6)*p}deg)`;}
+ /* s4: одна фраза */
+ {pop($('cl4'),t,13.22,.3,40);$('tx4').textContent=TX4.slice(0,Math.floor(seg(t,15.1,17.3)*TX4.length));$('cur4').style.opacity=t<17.6&&Math.floor(t*3)%2?1:0;
+  const s=$('snd4');s.style.background=t>17.5?'#e2671e':'#d8cfbf';s.style.transform=`scale(${t>17.55&&t<17.75?.85:1})`;
+  const u=$('ub4');u.style.opacity=seg(t,17.7,17.95);u.style.transform=`translateY(${(1-eo(seg(t,17.7,17.95)))*30}px)`;if(t>17.7)$('tx4').textContent='';}
+ /* s5: календар заповнюється */
+ {pop($('c5'),t,18.1,.3,40);let n=0;for(let i=0;i<6;i++){const a=18.5+i*.3;pop($('cal5_'+i),t,a,.28,30);if(t>=a)n++;}$('n5').textContent='✓ '+n+' подій';pop($('ok5'),t,20.6,.3,30);}
+ /* s6: кодове слово */
+ {pop($('w0'),t,L[5],.25,20);const p=seg(t,22.9,23.3);$('w1x').style.opacity=p;$('w1x').style.transform=`scale(${1.6-.6*eb(p)})`;pop($('w2'),t,24.4,.3,30);pop($('w9'),t,26.8,.3,30);pop($('w8'),t,28.1,.3,20);}
+ let c=null;for(const x of CAP)if(t>=x[0])c=x;const ce=$('cap');
+ if(c&&c[1]&&t<L[5]){ce.innerHTML=c[1];const q=seg(t,c[0],c[0]+.14);ce.style.opacity=t<0.01?1:q;ce.style.transform=`translateY(${(1-eo(q))*24}px) scale(${.92+.08*eb(q)})`;}else ce.style.opacity=0;
+}
+window.renderA=async t=>{render(t);await drawHero(t);};
+</script>

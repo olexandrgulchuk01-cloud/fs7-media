@@ -1,0 +1,35 @@
+const DAYS=['Пн','Вт','Ср','Чт','Пт'];
+const BUSY1=[[0,9,10.5],[0,14,15],[1,10,12],[1,15,16.5],[2,9,10],[2,12,14],[3,9,10],[3,13,14.5],[4,10,11],[4,14,16]];
+const PEOPLE=[['Я','#ff8a2a',[[9,11],[12,13],[14,16]]],['Оля','#9be29b',[[9,10],[12,14],[15,17]]],['Петро','#7fb6ff',[[10,11],[13,15],[16,17]]]];
+const CHAT=[[1,'Зустрінемось цього тижня?'],[0,'Оля: Давай! Коли?'],[1,'Тобі зручно у вівторок?'],[0,'Петро: У вівторок не можу 😕'],[0,'Оля: А середа?'],[0,'Петро: Середа зранку зайнята'],[1,'Четвер?'],[0,'Оля: Четвер після обіду ні…']];
+const IT3='Знайди годину на цьому тижні для мене, Олі й Петра';
+let TL=null;
+function evCard(big){return `<div style="display:flex;align-items:center;gap:20px"><span style="width:${big?84:64}px;height:${big?84:64}px;border-radius:20px;background:linear-gradient(135deg,#ffb15a,#ff5e1a);display:grid;place-items:center;font-size:${big?46:36}px">📅</span><div><div style="font:900 ${big?48:40}px Montserrat">Зустріч: я · Оля · Петро</div><div style="font:700 ${big?34:30}px Montserrat;color:#e2671e;margin-top:6px">Четвер, 11:00–12:00</div></div></div>`;}
+(function(){const pr=$('prog');while(pr.children.length>L.length)pr.removeChild(pr.lastChild);
+ /* s1 calendar */
+ const c1=$('cal1');c1.className='glass';c1.style.position='absolute';c1.style.padding='0';
+ let g=`<div style="position:absolute;left:100px;right:20px;top:18px;display:flex;font:800 30px Montserrat;color:#c9c0b2">${DAYS.map((d,i)=>`<div style="flex:1;text-align:center;${i==3?'color:#ff8a2a':''}">${d}</div>`).join('')}</div>`;
+ for(let h=9;h<=17;h++)g+=`<div style="position:absolute;left:0;width:90px;top:${70+(h-9)*68-14}px;text-align:right;font:700 22px Montserrat;color:#8a8178">${h}:00</div><div style="position:absolute;left:100px;right:20px;top:${70+(h-9)*68}px;height:1px;background:rgba(255,255,255,.1)"></div>`;
+ const cw=(940-120)/5;BUSY1.forEach(b=>{g+=`<div style="position:absolute;left:${100+b[0]*cw+6}px;width:${cw-12}px;top:${70+(b[1]-9)*68+3}px;height:${(b[2]-b[1])*68-6}px;border-radius:12px;background:rgba(255,255,255,.12)"></div>`;});
+ g+=`<div id="evb1" style="position:absolute;left:${100+3*cw+6}px;width:${cw-12}px;top:${70+2*68+3}px;height:${68-6}px;border-radius:12px;background:linear-gradient(135deg,#ffb15a,#ff5e1a);font:800 20px Montserrat;color:#fff;padding:8px 10px;line-height:1.15;box-shadow:0 0 30px rgba(255,122,24,.6)">Зустріч ×3</div>`;
+ c1.innerHTML=g;
+ $('ev1').innerHTML=evCard(false)+`<div style="display:flex;gap:14px;margin-top:20px;font:700 26px Montserrat">${['Оля ✓','Петро ✓','🔗 Дзвінок'].map(x=>`<span style="padding:10px 20px;border-radius:999px;background:${x[0]=='🔗'?'#e8f4fd':'#eef6ee'};color:${x[0]=='🔗'?'#1b78b5':'#1d7a45'}">${x}</span>`).join('')}</div>`;
+ /* s2 chat */
+ const m2=$('msgs2');CHAT.forEach((m,i)=>{const e=document.createElement('div');e.id='m2_'+i;e.style.cssText=`display:flex;justify-content:${m[0]?'flex-end':'flex-start'};margin-top:16px;opacity:0`;e.innerHTML=`<span style="max-width:680px;padding:20px 28px;border-radius:${m[0]?'30px 30px 8px 30px':'30px 30px 30px 8px'};background:${m[0]?'#dcf3c8':'#fff'};font:600 34px Inter,Montserrat;color:#1d1b18;box-shadow:0 4px 14px rgba(0,0,0,.08)">${m[1]}</span>`;m2.appendChild(e);});
+ /* s4 columns */
+ const c4=$('cols4');let h4=`<div class="glass" style="position:absolute;inset:0"></div><div style="position:absolute;left:110px;right:20px;top:24px;display:flex;font:800 36px Montserrat">${PEOPLE.map(p=>`<div style="flex:1;text-align:center;color:${p[1]}">${p[0]}</div>`).join('')}</div><div style="position:absolute;left:0;right:0;top:86px;text-align:center;font:700 24px Montserrat;color:#c9c0b2">четвер</div>`;
+ const RH=90,T0=140,cw4=(940-130)/3;
+ for(let h=9;h<=17;h++)h4+=`<div style="position:absolute;left:0;width:96px;top:${T0+(h-9)*RH-14}px;text-align:right;font:700 24px Montserrat;color:#8a8178">${h}:00</div><div style="position:absolute;left:110px;right:20px;top:${T0+(h-9)*RH}px;height:1px;background:rgba(255,255,255,.1)"></div>`;
+ PEOPLE.forEach((p,i)=>p[2].forEach((b,j)=>{h4+=`<div id="b4_${i}_${j}" style="position:absolute;left:${110+i*cw4+8}px;width:${cw4-16}px;top:${T0+(b[0]-9)*RH+4}px;height:${(b[1]-b[0])*RH-8}px;border-radius:14px;background:rgba(255,255,255,.14);border-left:6px solid ${p[1]};font:700 22px Montserrat;color:#c9c0b2;padding:10px 14px">зайнято</div>`;}));
+ h4+=`<div id="free4" style="position:absolute;left:104px;right:14px;top:${T0+2*RH+2}px;height:${RH-4}px;border-radius:16px;border:4px solid #ff8a2a;background:rgba(255,122,24,.22);display:flex;align-items:center;justify-content:center;font:900 34px Montserrat;color:#fff;opacity:0">11:00 — вільні всі троє ✓</div>`;
+ h4+=`<div id="scan4" style="position:absolute;left:104px;right:14px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffd27a,transparent);box-shadow:0 0 24px #ffb15a;opacity:0"></div>`;
+ c4.innerHTML=h4;
+ /* s5 event + invites */
+ $('ev5').innerHTML=evCard(true)+`<div style="margin-top:28px;display:flex;flex-direction:column;gap:16px;font:700 30px Montserrat;color:#3a342d"><div>👥 Учасники: я, Оля, Петро</div><div id="lnk5" style="padding:16px 22px;border-radius:18px;background:#e8f4fd;color:#1b78b5">🔗 Посилання на відеодзвінок</div></div>`;
+ const iv=$('inv5');[['✉️','Оля','#9be29b'],['✉️','Петро','#7fb6ff']].forEach((x,i)=>{const e=document.createElement('div');e.className='glass';e.id='iv'+i;e.style.cssText='position:relative;height:120px;display:flex;align-items:center;gap:24px;padding:0 34px;font:800 40px Montserrat';e.innerHTML=`<span style="font-size:56px">${x[0]}</span>Запрошення: <span style="color:${x[2]}">${x[1]}</span><span id="ivk${i}" style="margin-left:auto;font-size:48px;opacity:0">✅</span>`;iv.appendChild(e);});
+ /* s6 steps */
+ const sp=$('steps');[['📲','Підпишись',23.02],['❤️','Постав лайк',23.78],['💬','Напиши коментар',24.64]].forEach((x,i)=>{const e=document.createElement('div');e.className='glass';e.id='sp'+i;e.style.cssText='position:relative;height:120px;display:flex;align-items:center;gap:28px;padding:0 34px;font-size:46px;font-weight:800;font-family:Montserrat';e.innerHTML=`<span style="font-size:60px">${x[0]}</span>${x[1]}<span id="spk${i}" style="margin-left:auto;font-size:50px;opacity:0">✅</span>`;sp.appendChild(e);});
+ try{gsap.registerPlugin(SplitText);const st=new SplitText('#h4',{type:'chars'});const s2=new SplitText('#t2',{type:'chars'});TL=gsap.timeline({paused:true});
+  TL.set(st.chars,{opacity:0,y:70,rotationX:-80,transformPerspective:600},0).to(st.chars,{opacity:1,y:0,rotationX:0,duration:.45,ease:'back.out(2)',stagger:.04},12.95);
+  TL.set(s2.chars,{opacity:0,y:60},0).to(s2.chars,{opacity:1,y:0,duration:.35,ease:'back.out(2)',stagger:.03},7.7);}catch(e){console.log('gsap',e)}
+})();

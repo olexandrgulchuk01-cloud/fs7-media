@@ -1,0 +1,10 @@
+=== ОПОВІДАЧ · Evgeniy Shevchenko · Eleven v3 → narrator.mp3 ===
+(текст оповідача — script.txt, рядки без відступу)
+=== ЛУКАШ · Mykhailo Grushevski · Eleven v3 → lukash.mp3 (дубль v1) ===
+[whispering] Ти?.. Чого ти хочеш? [long pause] [hoarse, quiet] Пробач. Я злякався не твого батька. Себе.
+=== МОЛОДИЙ ЛУКАШ · Oles - Calm & Friendly · Eleven v3 → molodyi.mp3 (дубль v1, + луна aecho) ===
+[cold, bitter] Хочу знати, чому ти мене зрадив. [long pause] [bitter, accusing] Ти показуєш людям правду. А свою сховав під полотно.
+=== БАТЬКО ЯРИНИ · Mykola - Earthy, Expressive · Eleven v3 → batko.mp3 (дубль v2) ===
+[contemptuous, gruff] Скляр? Голодранець. Не підходь до моєї доньки.
+=== ЯРИНА · Alena - Calm, Smooth and Natural · Eleven v3 → yaryna.mp3 (дубль v2) ===
+[elderly woman, quiet, trembling] Синє... Ти таки його доробив. [long pause] [soft, almost smiling] Першу ти дав мені ще тоді. Я чекала решту.

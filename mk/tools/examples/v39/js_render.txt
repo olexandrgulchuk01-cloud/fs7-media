@@ -1,0 +1,43 @@
+
+function render(t){
+ $('dots').style.transform=`translateY(${(t*14)%44}px)`;
+ const N=L.length;for(let n=0;n<N;n++){const b=$('prog').children[n].firstChild;const a=L[n],e=n+1<N?L[n+1]:END;b.style.width=(seg(t,a,e)*100)+'%';}
+ const vis=(id,a,b)=>{const el=$(id);const i=a==0?1:seg(t,a,a+.14),o=1-seg(t,b-.12,b);el.style.opacity=(t>=a&&t<b)?Math.min(i,o):0;};
+ for(let n=0;n<N;n++)vis('s'+(n+1),L[n],n+1<N?L[n+1]:END+1);
+ let z=1+.012*Math.sin(t*.7),sx=0;for(const c of L.slice(1)){const p=seg(t,c,c+.3);if(t>=c&&t<c+.3){z+=.06*(1-eo(p));sx=(1-eo(p))*-60;}}
+ $('cam').style.transform=`translateX(${sx}px) scale(${z})`;
+ let fl=0;for(const c of L.slice(1)){if(t>=c&&t<c+.1)fl=.35*(1-seg(t,c,c+.1));}$('flash').style.opacity=fl;
+ liveBG(t);
+ if(TL)TL.seek(t,false);
+ /* s1: готовий дашборд з першого кадру, легке пульсування */
+ {const b=$('d1b11');b.style.filter=`brightness(${1+.25*Math.max(0,Math.sin(t*5))})`;$('d1k0').style.boxShadow=`0 30px 80px rgba(0,0,0,.45),0 0 0 ${3+2*Math.sin(t*6)}px rgba(255,138,42,.5)`;}
+ /* s2: Excel */
+ {pop($('xl2'),t,4.45,.3,40);XL.forEach((r,i)=>pop($('r2_'+i),t,4.55+i*.09,.2,16));const c=$('rc2');c.style.transform=`scale(${t>5.94&&t<6.2?1.15:1})`;}
+ /* s3: запит */
+ {pop($('cl3'),t,7.15,.3,40);pop($('chip3'),t,7.4,.3,20);$('it3').textContent=IT3.slice(0,Math.floor(seg(t,8.4,10.9)*IT3.length));$('cur3').style.opacity=Math.sin(t*10)>0?1:0;
+  const s=$('snd3');s.style.background=t>10.95?'#e2671e':'#d8cfbf';s.style.transform=`scale(${t>11.0&&t<11.2?.85:1})`;}
+ /* s4: дашборд будується */
+ {for(let i=0;i<3;i++)pop($('d4k'+i),t,11.45+i*.12,.3,30);
+  const v=seg(t,11.6,12.9);$('d4kv0').textContent=fmt(1284300*eo(v))+' ₴';$('d4kv1').textContent=fmt(3412*eo(v));$('d4kv2').textContent=fmt(376*eo(v))+' ₴';
+  pop($('d4ch'),t,13.2,.3,30);for(let i=0;i<12;i++){const p=seg(t,13.4+i*.08,13.8+i*.08);$('d4b'+i).style.transform=`scaleY(${eo(p)})`;}
+  pop($('d4tp'),t,15.0,.3,30);for(let i=0;i<4;i++){const p=seg(t,15.2+i*.12,15.7+i*.12);$('d4pb'+i).style.transform=`scaleX(${eo(p)})`;}
+  const tp=$('d4p0');tp.style.color=t>15.7?'#ffd27a':'';tp.style.transform=`scale(${t>15.7&&t<16.1?1.05:1})`;}
+ /* s5: телефон, тап по місяцю, посилання */
+ {pop($('phone5'),t,16.95,.3,40);const hd=$('hand5');const hp=seg(t,17.1,17.6);const tap=t>17.85&&t<18.05;
+  const hb=$('pb5_2').getBoundingClientRect();
+  hd.style.opacity=t<19.3?hp:0;hd.style.transform=`translate(${(1-eo(hp))*160 - 120}px,${(1-eo(hp))*160 - (tap?18:0)}px)`;
+  const on=t>17.95;for(let i=0;i<12;i++)$('pb5_'+i).style.background=(on&&i==2)?'#ff7a18':'#d9c3a3';
+  const kp=seg(t,17.95,18.6);$('kl5').textContent=on?'Березень':'Виручка за рік';$('kv5').textContent=on?'96 400 ₴':'1 284 300 ₴';$('kv5').style.transform=`scale(${on?1+.25*(1-eo(kp)):1})`;$('kv5').style.transformOrigin='left';
+  const sh=$('sh5');sh.style.transform=`scale(${t>19.5&&t<19.7?.94:1})`;
+  pop($('msg5'),t,19.8,.3,30);pop($('rep5'),t,20.9,.3,20);}
+ /* s6 */
+ {pop($('f6a'),t,21.65,.25,20);$('x6a').style.transform=`scaleX(${eo(seg(t,22.05,22.4))})`;$('fx6').style.opacity=t>22.4?.45:1;
+  pop($('f6b'),t,22.7,.25,20);$('x6b').style.transform=`scaleX(${eo(seg(t,23.2,23.5))})`;pop($('t6b'),t,23.3,.25,20);}
+ /* s7 */
+ {pop($('w0'),t,L[6],.25,20);const p=seg(t,L[6]+.1,L[6]+.45);$('w1').style.opacity=p;$('w1').style.transform=`scale(${1.6-.6*eb(p)})`;
+  [25.78,26.5,27.38].forEach((a,i)=>{pop($('sp'+i),t,a,.28,30);$('spk'+i).style.opacity=seg(t,a+.4,a+.6);});pop($('w8'),t,27.9,.3,20);pop($('w9'),t,28.2,.3,30);}
+ let c=null;for(const x of CAP)if(t>=x[0])c=x;const ce=$('cap');
+ if(c&&c[1]&&t<L[6]){ce.innerHTML=c[1];const q=seg(t,c[0],c[0]+.14);ce.style.opacity=q;ce.style.transform=`translateY(${(1-eo(q))*24}px) scale(${.92+.08*eb(q)})`;}else ce.style.opacity=0;
+}
+window.renderA=async t=>{render(t);await drawHero(t);};
+</script>

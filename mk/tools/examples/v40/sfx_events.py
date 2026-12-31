@@ -1,0 +1,20 @@
+# events
+add(whoosh(.4),0.0,.45); add(shimmer(1.2),0.3,.5); add(ding(1568),0.5,.35)
+for tt in L[1:]:
+    q=.5
+    add(whoosh(.35),tt-.12,q); add(pop_(),tt-.08,q*.6)
+for i in range(8): add(bloop(),5.25+i*.33,.3)
+add(boom(),7.7,.35)
+add(pop_(),8.6,.5)
+for i in range(int(2.4/0.05)): add(key(),9.9+i*0.05+rng.random()*0.01,.34)
+add(pop_(),12.45,.6)
+for i in range(9): add(pop_(),13.05+i*.12,.2)
+add(shimmer(1.0),14.0,.35)
+add(ding(1760),15.05,.5); add(shimmer(1.0),15.05,.4)
+add(pop_(),17.05,.5)
+add(whoosh(.4),18.35,.4); add(ding(1568),18.8,.4)
+add(whoosh(.4),18.85,.4); add(ding(1760),19.3,.4)
+add(snap(),19.5,.5)
+add(boom(),21.05,.8); add(shimmer(1.6),21.15,.8)
+for tt in [23.02,23.78,24.64]: add(pop_(),tt,.6); add(ding(1760),tt+.4,.4)
+add(whoosh(.5),25.85,.5); add(ding(1568),25.95,.4)
