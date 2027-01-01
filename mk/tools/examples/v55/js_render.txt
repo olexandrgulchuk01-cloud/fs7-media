@@ -3,8 +3,10 @@ function render(t){
  const N=L.length;for(let n=0;n<N;n++){const b=$('prog').children[n].firstChild;const a=L[n],e=n+1<N?L[n+1]:END;b.style.width=(seg(t,a,e)*100)+'%';}
  const vis=(id,a,b)=>{const el=$(id);const i=a==0?1:seg(t,a,a+.1),o=1-seg(t,b-.08,b);el.style.opacity=(t>=a&&t<b)?Math.min(i,o):0;el.style.transform=`translateY(${(1-eo(i))*60}px)`;};
  for(let n=0;n<N;n++)vis('s'+(n+1),L[n],n+1<N?L[n+1]:END+1);
- let z=1+.01*Math.sin(t*1.3);for(const c of L.slice(1)){if(t>=c&&t<c+.25)z+=.05*(1-eo(seg(t,c,c+.25)));}
- $('cam').style.transform=`scale(${z})`;$('flash').style.opacity=0;
+ let z=1+.01*Math.sin(t*1.3),ox=540,oy=900;for(const c of L.slice(1)){if(t>=c&&t<c+.25)z+=.05*(1-eo(seg(t,c,c+.25)));}
+ $('cam').style.transform='none';window.__z=1;
+ for(const [a,b,id,s] of ZM){if(t>=a-.05&&t<b+.35){const e=$(id);const q=R(e);ox=q.x+q.w/2;oy=q.y+q.h/2;const k=t<b?eo(seg(t,a,a+.3)):1-eo(seg(t,b,b+.35));z*=1+(s-1)*k;}}
+ window.__oy=oy;$('cam').style.transformOrigin=`${ox}px ${oy}px`;$('cam').style.transform=`scale(${z})`;window.__z=z;$('flash').style.opacity=0;
  liveBG(t);
  const P=(id,a,d=.25,dy=30)=>pop($(id),t,a,d,dy);
  const out=(id,a,d=.2)=>{const e=$(id);e.style.opacity=Math.min(+e.style.opacity||0,1-seg(t,a,a+d));};
@@ -12,7 +14,7 @@ function render(t){
  /* S1 0–5.3: 740 вакансій → Claude оцінює → герой */
  {const n=Math.floor(180*eo(seg(t,0,1.3)));for(let i=0;i<180;i++){const e=$('m1_'+i);e.style.opacity=i<n?(t>3.66?1-seg(t,3.66,4.0):1):0;if(t>1.9&&i<n){const gi=(i*7)%4;e.style.background=t>1.9+i*.01?['#2bb673','#7cc52a','#e5322d','#2bb673'][gi]:'#e9e6de';}}
   $('cnt1').style.opacity=seg(t,0,.2)*(1-seg(t,3.66,3.9));$('cnt1').textContent=fmt(740*eo(seg(t,0,1.3)))+' вакансій';
-  P('cl1',1.52,.3,40);for(let i=0;i<8;i++)P('g1_'+i,1.9+i*.18,.2,10);out('cl1',3.66);
+  P('cl1',1.52,.3,40);for(let i=0;i<8;i++)P('g1_'+i,1.9+i*.18,.2,10);out('cl1',3.66);line(540,720,540,780,1.5,3.5);
   P('hero1',3.66,.35,0);const h=$('hero1');if(t>3.66)h.style.transform+=` scale(${1+.5*eb(seg(t,3.66,4.0))})`;}
  /* S2 5.3–13.42: GitHub, зірки, плагін, посилання */
  {P('gh2',5.35);$('st2').textContent=(Math.round(85*eo(seg(t,7.1,8.0))))+'k';P('mit2',9.1,.25,10);
@@ -41,6 +43,28 @@ function render(t){
   P('of6',40.92,.3,30);if(t>40.92)$('of6').style.boxShadow=`0 0 ${40+30*Math.sin(t*6)}px rgba(163,230,53,.5)`;}
  /* S7 42–END: коментар → директ → Telegram */
  {P('cm7',42.0);P('dm7',43.82);line(540,380,540,540,43.2,44.6);P('tg7',45.04,.25,20);P('sh7',46.3,.25,20);}
+ /* ФОКУС-РАМКА: їде від об'єкта до об'єкта на ключових словах */
+ {let cur=null,prv=null,ta=0;for(const f of FOC){if(t>=f[0]){prv=cur;cur=f;}}const fe=$('focus');
+  const ok=id=>{const e=$(id);if(!e)return null;let p=e,vis=1;while(p&&p.id!=='cam'){const o=parseFloat(getComputedStyle(p).opacity);if(!isNaN(o))vis*=o;p=p.parentElement;}return vis>.5?R(e):null;};
+  const q=cur?ok(cur[1]):null;if(q){let x=q.x,y=q.y,w=q.w,h=q.h;const pq=prv?ok(prv[1]):null;const u=eo(seg(t,cur[0],cur[0]+.28));if(pq&&u<1){x=pq.x+(x-pq.x)*u;y=pq.y+(y-pq.y)*u;w=pq.w+(w-pq.w)*u;h=pq.h+(h-pq.h)*u;}
+   fe.style.left=(x-10)+'px';fe.style.top=(y-10)+'px';fe.style.width=(w+20)+'px';fe.style.height=(h+20)+'px';fe.style.opacity=.9;}else fe.style.opacity=0;}
+ /* КУРСОР */
+ {const cu=$('cursor'),rg=$('ring');let show=0,x=0,y=0,cl=-1;
+  const path=(a,b,x1,y1,x2,y2,c)=>{if(t>=a&&t<b){show=Math.min(seg(t,a,a+.15),1-seg(t,b-.15,b));const u=eo(seg(t,a,c-.1));x=x1+(x2-x1)*u;y=y1+(y2-y1)*u;cl=c;}};
+  path(10.9,12.6,900,900,700,590,11.95);path(36.2,38.0,900,980,560,620,37.36);
+  cu.style.opacity=show;cu.style.transform=`translate(${x}px,${y}px) scale(${cl>0&&t>cl&&t<cl+.12?.85:1})`;
+  const rq=cl>0?seg(t,cl,cl+.45):0;rg.style.opacity=rq>0&&rq<1?1-rq:0;rg.style.transform=`translate(${x-30}px,${y-30}px) scale(${.4+rq*1.4})`;}
+ /* ЧАСТИНКИ-СПАЛАХИ */
+ BU.forEach((b,j)=>{const q=seg(t,b[0],b[0]+.6);const e=$(b[1]);let c={x:540,y:600,w:0,h:0};if(q>0&&q<1&&e)c=R(e);for(let i=0;i<14;i++){const p=$('bu'+j+'_'+i);if(q<=0||q>=1){p.style.opacity=0;continue;}const a=i/14*6.283,d=40+eo(q)*160;p.style.opacity=1-q;p.style.transform=`translate(${c.x+c.w/2+Math.cos(a)*d}px,${c.y+c.h/2+Math.sin(a)*d}px)`;}});
+ /* ІКОНКИ-ГЕРОЇ */
+ {const ic=(id,a,b,bob)=>{const e=$(id);const i=seg(t,a,a+.3),o=1-seg(t,b,b+.25);e.style.opacity=Math.min(i,o);e.style.transform=`translateY(${(1-eo(i))*60+Math.sin(t*2.2)*bob}px) scale(${.7+.3*eb(i)})`;};
+  ic('rb1',1.52,3.6,8);ic('fd4',25.0,27.9,6);ic('bl5',32.36,34.3,0);if(t>32.36)$('bl5').style.transform+=` rotate(${Math.sin(t*14)*12*(1-seg(t,32.4,33.6))}deg)`;
+  ic('pl6',34.6,37.5,5);if(t>37.36){const u=seg(t,37.36,37.6);$('pl6').style.transform+=` scale(${1+u*.3})`;}
+  ic('rk6',40.92,41.95,0);if(t>41.0)$('rk6').style.transform+=` translateY(${-eo(seg(t,41.0,41.9))*400}px)`;
+  for(let i=0;i<10;i++)P('av2_'+i,7.5+i*.06,.15,0);P('ok2',12.4,.2,10);
+  for(let i=0;i<4;i++){P('tg4_'+i,21.2+i*.12,.18,8);}
+  const mg=$('mg3');mg.style.opacity=seg(t,13.6,13.8)*(1-seg(t,16.8,17.0));const my=seg(t,14.2,16.6);mg.style.transform=`translate(${Math.sin(t*4)*60-200}px,${220+my*330}px)`;
+  const pp=$('pp7');const u=seg(t,43.2,44.3);pp.style.opacity=u>0&&u<1?1:0;pp.style.transform=`translate(${Math.sin(u*3.14)*160}px,${u*200}px) rotate(${90*u}deg)`;}
  let c=null;for(const x of CAP)if(t>=x[0])c=x;const ce=$('cap');
  if(c&&c[1]){ce.innerHTML=c[1];const q=seg(t,c[0],c[0]+.1);ce.style.opacity=q;ce.style.transform=`translateY(${(1-eo(q))*18}px) scale(${.94+.06*eb(q)})`;}else ce.style.opacity=0;
 }

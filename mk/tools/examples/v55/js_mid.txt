@@ -6,6 +6,10 @@ const CRIT=['Зарплата','Стек і навички','Віддалено'
 const TR=[['Product Designer · Remote','Подано','#A3E635'],['UX Lead · Berlin','Співбесіда','#7dd3fc'],['Designer · Kyiv','Відмова','#ff6b6b'],['Product · Warsaw','Подано','#A3E635']];
 const CO=['Stripe','Notion','Figma','Linear','Vercel','Canva','Miro','Revolut','Grammarly','Spotify','Airbnb','Shopify'];
 const NEW=[['Senior Designer · Notion','A'],['UX Designer · Miro','B'],['Product Designer · Linear','A']];
+const FOC=[[1.52,'cl1'],[3.66,'hero1'],[7.1,'gh2'],[9.84,'tm2'],[12.4,'ok2'],[13.5,'cr3'],[17.4,'gr3'],[18.46,'bad3x'],[19.9,'cv4'],[22.88,'pdf4'],[23.52,'lt4'],[24.9,'tb4'],[28.1,'wow5'],[30.8,'cc5'],[32.36,'nt5'],[34.5,'fm6'],[36.64,'btn6'],[38.3,'cv6'],[40.92,'of6'],[42.0,'cm7'],[43.82,'dm7'],[45.04,'tg7'],[46.3,'sh7']];
+const ZM=[[17.4,18.4,'gr3',1.12],[22.88,23.6,'pdf4',1.1],[37.36,38.1,'btn6',1.1],[40.92,41.9,'of6',1.1]];
+const BU=[[17.4,'gr3'],[22.88,'pdf4'],[37.36,'btn6'],[40.92,'of6'],[42.2,'cm7']];
+const R=el=>{const r=el.getBoundingClientRect(),c=$('cam');const z=window.__z||1,ox=540,oy=window.__oy||900;return {x:ox+(r.left-ox)/z,y:oy+(r.top-oy)/z,w:r.width/z,h:r.height/z};};
 (function(){const pr=$('prog');while(pr.children.length>L.length)pr.removeChild(pr.lastChild);
  const g=$('grid1');for(let i=0;i<180;i++){const x=(i%15)*60,y=Math.floor(i/15)*46;g.insertAdjacentHTML('beforeend',`<div class="mini" id="m1_${i}" style="left:${x}px;top:${y}px"></div>`);}
  const gs=$('gs1');GR.forEach((c,i)=>gs.insertAdjacentHTML('beforeend',`<div id="g1_${i}" style="width:58px;height:58px;border-radius:12px;display:grid;place-items:center;font:900 30px Montserrat;color:#fff;background:${GC[c]};opacity:0">${c}</div>`));
@@ -18,5 +22,8 @@ const NEW=[['Senior Designer · Notion','A'],['UX Designer · Miro','B'],['Produ
  CO.forEach((c,i)=>{const a=i/CO.length*6.283,r=120+(i%3)*75,x=450+Math.cos(a)*r,y=300+Math.sin(a)*r*.9;sv+=`<g id="co5_${i}" opacity="0"><circle cx="${x}" cy="${y}" r="10" fill="#A3E635"/><text x="${x+16}" y="${y+8}" fill="#cfe" font-family="Montserrat" font-weight="800" font-size="22">${c}</text></g>`;});
  $('rad5').innerHTML=sv;
  const nl=$('nl5');NEW.forEach((v,i)=>nl.insertAdjacentHTML('beforeend',`<div class="row" id="n5_${i}" style="opacity:0"><span>🆕 ${v[0]}</span><span style="margin-left:auto;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:#fff;font:900 24px Montserrat;background:${GC[v[1]]}">${v[1]}</span></div>`));
+ const av=$('avs2');['#f59e0b','#60a5fa','#f472b6','#34d399','#a78bfa','#f87171','#fbbf24','#22d3ee','#c084fc','#4ade80'].forEach((c,i)=>av.insertAdjacentHTML('beforeend',`<span class="av" id="av2_${i}" style="background:${c};opacity:0"></span>`));
+ const tg=$('tags4');['Figma','UX','Дизайн-системи','Прототипи'].forEach((v,i)=>tg.insertAdjacentHTML('beforeend',`<span class="tag" id="tg4_${i}" style="opacity:0">${v}</span>`));
+ const bu=$('bursts');BU.forEach((b,j)=>{for(let i=0;i<14;i++)bu.insertAdjacentHTML('beforeend',`<div class="pt" id="bu${j}_${i}"></div>`);});
  const st=$('stk6');for(let i=0;i<8;i++)st.insertAdjacentHTML('beforeend',`<div class="vc" id="s6_${i}" style="left:${250+i*60}px;top:${420-i*14}px;width:200px;height:260px;opacity:0;transform:rotate(${(i-4)*4}deg)"><div class="t" style="font-size:18px">Резюме</div><div class="s">під вакансію</div></div>`);
 })();
