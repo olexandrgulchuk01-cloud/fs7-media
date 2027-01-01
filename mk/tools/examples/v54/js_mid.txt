@@ -1,0 +1,11 @@
+window.HR=1.25;
+let TL=null;
+const K={"img": 7.54, "txt": 11.36, "plus": 14.54, "n20": 16.7, "star": 24.58, "fmt": 26.44, "md": 30.5, "conn": 40.26, "read": 43.28, "conv": 44.38, "word": 46.56, "tg": 48.98, "sh": 49.58};
+const MD='# Договір оренди\n\n## 1. Предмет\nОрендодавець передає…\n\n| Платіж | Сума |\n|---|---|\n| Оренда | 12 000 ₴ |\n| Застава | 12 000 ₴ |';
+const FM=[['PDF','#e5322d'],['Word','#2b579a'],['Excel','#1e7145'],['PPT','#d24726'],['YouTube','#ff0000']];
+(function(){const pr=$('prog');while(pr.children.length>L.length)pr.removeChild(pr.lastChild);
+ const st=$('st2');for(let i=0;i<6;i++)st.insertAdjacentHTML('beforeend',`<div class="page" id="sp2_${i}" style="left:${250+i*40}px;top:${300+i*20}px;opacity:0;transform:rotate(${(i-3)*3}deg)"><div class="pt">Стор. ${i*4+1}</div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:60%"></div></div>`);
+ const fm=$('fm3');FM.forEach((f,i)=>fm.insertAdjacentHTML('beforeend',`<div class="fmt" id="fm3_${i}" style="left:${70+i*190}px;top:560px;background:${f[1]};opacity:0">${f[0]}</div>`));
+ try{gsap.registerPlugin(SplitText);TL=gsap.timeline({paused:true});
+  [['#h2',L[1]],['#h3',L[2]],['#h4',L[3]],['#h5',L[4]]].forEach(([s,t])=>{const a=new SplitText(s,{type:'chars'});TL.set(a.chars,{opacity:0,y:70,rotationX:-80,transformPerspective:600},0).to(a.chars,{opacity:1,y:0,rotationX:0,duration:.4,ease:'back.out(2)',stagger:.025},t+.05);});}catch(e){console.log('gsap',e)}
+})();
