@@ -9,7 +9,7 @@ python3 mk.py check v35                             # перевірка рух�
 python3 mk.py build v35                             # рендер + звук + ефекти + обкладинка + аркуші для ОТК
 python3 mk.py usage                                 # які рухи найрідші
 """
-import os, argparse, json, os, re, shutil, subprocess, sys, pathlib
+import argparse, json, os, re, shutil, subprocess, sys, pathlib
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 WORK = pathlib.Path(os.environ.get('MK_WORK', '/home/claude/mkwork'))
