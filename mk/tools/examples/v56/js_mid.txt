@@ -1,0 +1,25 @@
+window.HR=1.25;
+let TL=null;
+const fmt=v=>Math.round(v).toLocaleString('uk-UA').replace(/\u00a0/g,' ');
+const DOC='<span class="p">PDF</span><div class="h">Договір оренди</div><div style="font:800 18px Georgia">1. Предмет договору</div><div class="l"></div><div class="l" style="width:70%"></div><div style="font:800 18px Georgia;margin-top:10px">3. Оплата</div><div style="font:600 16px Georgia">3.1 Плата вноситься до 5 числа</div><div class="l"></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:8px"><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div></div>';
+const LAY=[['зайве','#ff5a5a'],['картинки','#f59e0b'],['таблиці','#a78bfa'],['верстка','#60a5fa'],['текст','#A3E635']];
+const FM=[['PDF','#e5322d',26.44],['Word','#2b579a',26.92],['Excel','#1e7145',27.58],['PPT','#d24726',28.0],['YouTube','#ff0000',29.0]];
+const MD='# Договір оренди\n\n## 3. Оплата\n- до 5 числа\n  кожного місяця\n\n| Платіж | Сума |\n|---|---|\n| Оренда | 12 000 ₴ |';
+const FOC=[[1.0,'pdf1'],[2.0,'x1'],[2.82,'nt1'],[6.06,'lay2'],[9.98,'src2'],[12.04,'grid2c'],[14.54,'img2'],[16.7,'pg3'],[17.96,'tot3'],[21.28,'gh4'],[24.58,'st4'],[26.44,'fm4'],[29.5,'dev4'],[30.5,'md4'],[31.54,'b5'],[34.5,'g5c'],[37.0,'wow6'],[38.48,'mcp6'],[43.28,'u6'],[44.38,'ans6'],[45.68,'cm7'],[47.52,'dm7'],[48.42,'tg7'],[49.58,'sh7']];
+const ZM=[[2.0,2.8,'x1',1.1],[17.96,19.0,'tot3',1.1],[44.6,45.5,'ans6',1.1]];
+const BU=[[2.0,'x1'],[24.58,'st4'],[30.5,'md4'],[44.38,'ans6'],[45.9,'cm7']];
+const R=el=>{const r=el.getBoundingClientRect();const z=window.__z||1,ox=window.__ox||540,oy=window.__oy||900;return {x:ox+(r.left-ox)/z,y:oy+(r.top-oy)/z,w:r.width/z,h:r.height/z};};
+(function(){const pr=$('prog');while(pr.children.length>L.length)pr.removeChild(pr.lastChild);
+ $('pdf1').innerHTML=DOC;
+ const tg=$('tg1');for(let i=0;i<40;i++)tg.insertAdjacentHTML('beforeend',`<i id="t1_${i}" style="flex:1;height:30px;border-radius:4px;background:rgba(163,230,53,.25);border:1px solid rgba(163,230,53,.5)"></i>`);
+ const ly=$('lay2');LAY.forEach((l,i)=>ly.insertAdjacentHTML('beforeend',`<div class="lay" id="ly2_${i}" style="left:375px;top:170px;border-color:${l[1]};color:${l[1]};opacity:0">${l[0]}</div>`));
+ ly.insertAdjacentHTML('beforeend',`<div class="doc" id="pd2" style="left:380px;top:170px">${DOC}</div>`);
+ const g2=$('grid2');for(let i=0;i<60;i++)g2.insertAdjacentHTML('beforeend',`<div class="cell" id="c2_${i}"></div>`);
+ const p3=$('pg3');for(let i=0;i<20;i++){const x=(i%5)*172,y=Math.floor(i/5)*140;p3.insertAdjacentHTML('beforeend',`<div class="mp" id="p3_${i}" style="left:${x}px;top:${y}px"><span style="background:#d93025;color:#fff;border-radius:3px;padding:0 4px">PDF</span> Стор.<b>${i+1}</b></div>`);}
+ const av=$('avs4');['#f59e0b','#60a5fa','#f472b6','#34d399','#a78bfa','#f87171','#fbbf24','#22d3ee','#c084fc','#4ade80'].forEach((c,i)=>av.insertAdjacentHTML('beforeend',`<span class="av" id="av4_${i}" style="background:${c};opacity:0"></span>`));
+ const fm=$('fm4');FM.forEach((f,i)=>fm.insertAdjacentHTML('beforeend',`<div class="fmt" id="f4_${i}" style="position:absolute;left:${90+i*185}px;top:450px;width:160px;height:160px;border-radius:30px;display:grid;place-items:center;font:900 30px Montserrat;color:#fff;background:${f[1]};opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.5)">${f[0]}</div>`));
+ const l5=$('lay5');LAY.forEach((l,i)=>l5.insertAdjacentHTML('beforeend',`<div class="lay" style="left:${40+i*12}px;top:${30+i*12}px;width:300px;height:380px;border-color:${l[1]};color:${l[1]};font-size:18px">${l[0]}</div>`));
+ const g5=$('grid5');for(let i=0;i<36;i++)g5.insertAdjacentHTML('beforeend',`<div class="cell" id="c5_${i}"></div>`);
+ const cl=$('cal6');for(let i=1;i<=28;i++)cl.insertAdjacentHTML('beforeend',`<div style="height:30px;border-radius:6px;display:grid;place-items:center;font:800 16px Inter;color:${i==5?'#111':'#9ab'};background:${i==5?'#A3E635':'rgba(255,255,255,.05)'}" id="d6_${i}">${i}</div>`);
+ const bu=$('bursts');BU.forEach((b,j)=>{for(let i=0;i<14;i++)bu.insertAdjacentHTML('beforeend',`<div class="pt" id="bu${j}_${i}"></div>`);});
+})();
