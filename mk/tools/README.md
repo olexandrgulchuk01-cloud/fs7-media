@@ -50,7 +50,7 @@ python3 mk/tools/mk.py build v35 --out mk31_v1                # 6. рендер 
 | `fx.json` | Ефекти поверх відео (режим screen): `[{"file":"fx3/….mp4","at":11.5,"len":1.6,"fade":0.6}]`. Кільце-підпис на 0,3 с додається завжди. |
 | `bg.json` | Фони сцен з `assets/el/bg3`: `{"city.jpg":"bg3/city_skyline_from_luxury_pen_2.jpg"}`. |
 
-Голос: `new --voice` або `mk.py voice v35 raw.mp3`. Після обробки маємо `voice.mp3` і `voice.stt.json` (час кожного слова).
+Голос: `new --voice` або `mk.py voice v35 raw.mp3`. Після обробки маємо `voice.mp3` і `voice.stt.json` (час кожного слова). Темп (з 04.01, формат alex.proreels): паузи між фразами `MK_GAP` (типово 0,07 с) і прискорення `MK_ATEMPO` (типово 1,1; 1,2, якщо в ElevenLabs Speed 1.0). Ціль ≈6,5–7 складів/с разом із паузами.
 
 ## Рухи аватара (`assets/fr`)
 

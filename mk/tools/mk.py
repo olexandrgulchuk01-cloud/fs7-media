@@ -9,7 +9,7 @@ python3 mk.py check v35                             # перевірка рух�
 python3 mk.py build v35                             # рендер + звук + ефекти + обкладинка + аркуші для ОТК
 python3 mk.py usage                                 # які рухи найрідші
 """
-import argparse, json, os, re, shutil, subprocess, sys, pathlib
+import os, argparse, json, os, re, shutil, subprocess, sys, pathlib
 
 TOOLS = pathlib.Path(__file__).resolve().parent
 WORK = pathlib.Path(os.environ.get('MK_WORK', '/home/claude/mkwork'))
@@ -80,10 +80,16 @@ def cmd_new(a):
     print('created', d)
 
 
+# Темп озвучки МК (01.01, формат alex.proreels): паузи ≈0,07 с, atempo 1,1 (1,2 якщо в ElevenLabs Speed 1.0).
+# Старий формат (до 04.01): MK_GAP=0.16 MK_ATEMPO=1.1.
+GAP = float(os.environ.get('MK_GAP', '0.07'))
+ATEMPO = float(os.environ.get('MK_ATEMPO', '1.1'))
+
+
 def voice(d, raw):
     shutil.copy(raw, d / 'raw.mp3')
     sh(['ffmpeg', '-v', 'error', '-y', '-i', str(d / 'raw.mp3'), '-af',
-        'silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-45dB:stop_silence=0.16,atempo=1.1',
+        f"silenceremove=stop_periods=-1:stop_duration={max(0.12, GAP + 0.05)}:stop_threshold=-45dB:stop_silence={GAP},atempo={ATEMPO}",
         str(d / 'voice.mp3')])
     sh([sys.executable, str(d / 'stt.py'), str(d / 'voice.mp3'), 'small', 'uk'], cwd=d)
 
