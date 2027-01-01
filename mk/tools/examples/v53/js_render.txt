@@ -1,0 +1,33 @@
+function render(t){
+ $('dots').style.transform=`translateY(${(t*14)%44}px)`;
+ const N=L.length;for(let n=0;n<N;n++){const b=$('prog').children[n].firstChild;const a=L[n],e=n+1<N?L[n+1]:END;b.style.width=(seg(t,a,e)*100)+'%';}
+ const vis=(id,a,b)=>{const el=$(id);const i=a==0?1:seg(t,a,a+.14),o=1-seg(t,b-.12,b);el.style.opacity=(t>=a&&t<b)?Math.min(i,o):0;};
+ for(let n=0;n<N;n++)vis('s'+(n+1),L[n],n+1<N?L[n+1]:END+1);
+ let z=1+.012*Math.sin(t*.7),sx=0;for(const c of L.slice(1)){const p=seg(t,c,c+.3);if(t>=c&&t<c+.3){z+=.06*(1-eo(p));sx=(1-eo(p))*-60;}}
+ $('cam').style.transform=`translateX(${sx}px) scale(${z})`;
+ let fl=0;for(const c of L.slice(1)){if(t>=c&&t<c+.1)fl=.35*(1-seg(t,c,c+.1));}$('flash').style.opacity=fl;
+ liveBG(t);
+ if(TL)TL.seek(t,false);
+ /* s1: 10 готових рахунків з першого кадру */
+ {$('bd1').style.transform=`scale(${1+.05*Math.sin(t*5)})`;const k=Math.floor(t*3)%10;for(let i=0;i<10;i++){const e=$('g1_'+i);e.style.transform=i==k?'scale(1.04)':'';e.style.borderColor=i==k?'#ff8a2a':'#ece4d6';}}
+ /* s2: таблиця -> Claude */
+ {pop($('cl2'),t,4.12,.3,40);const p=seg(t,4.4,4.8);$('tb2').style.opacity=p;$('tb2').style.transform=`translateY(${(1-eo(p))*80}px)`;
+  for(let i=0;i<5;i++){const e=$('tr2_'+i);e.style.background=(t>5.7&&t<7.4&&Math.floor((t-5.7)*3)%5==i)?'#fff3e6':'';}
+  $('tx2').textContent=TX2.slice(0,Math.floor(seg(t,5.6,7.3)*TX2.length));$('cur2').style.opacity=t<7.5&&Math.floor(t*3)%2?1:0;
+  const s=$('snd2');s.style.background=t>7.45?'#e2671e':'#d8cfbf';s.style.transform=`scale(${t>7.5&&t<7.7?.85:1})`;}
+ /* s3: PDF-рахунки рахуються 1..10 */
+ {pop($('c3'),t,7.98,.3,40);const i=Math.max(0,Math.min(9,Math.floor((t-8.3)/0.42)));const c=CL[i];
+  $('cn3').textContent=(i+1)+' / 10';$('fn3').textContent='Рахунок_'+(101+i)+'.pdf';$('no3').textContent='№ '+(101+i);$('nm3').textContent=c[0];$('sv3').textContent=c[1];$('sm3').textContent=fm(c[2]);$('tt3').textContent=fm(c[2]);
+  const q=seg(t,10.44,10.7);$('rq3').style.boxShadow=`0 0 0 ${4*q}px rgba(255,138,42,${.8*q})`;$('dt3').style.color=q>.5?'#e2671e':'#7a7266';
+  const f=(t-8.3)%0.42;$('c3').style.transform+=` translateX(${t>8.3&&t<12.5&&f<.08?-(1-f/.08)*26:0}px)`;}
+ /* s4: листи + суми + кнопка */
+ {pop($('c4'),t,12.96,.3,40);for(let i=0;i<5;i++)pop($('ml4_'+i),t,13.3+i*.42,.28,24);
+  pop($('sum4'),t,15.75,.25,20);$('n4').textContent=fm(Math.round(38600*eo(seg(t,15.85,16.9))/100)*100);
+  const p=seg(t,17.2,17.5);$('go4').style.opacity=p;$('go4').style.transform=`scale(${(1.3-.3*eb(p))*(t>18.35&&t<18.55?.9:1)})`;$('go4').style.boxShadow=`0 14px ${40+30*Math.abs(Math.sin(t*4))}px rgba(255,94,26,.6)`;}
+ /* s5: кодове слово */
+ {pop($('w0'),t,L[4],.25,20);const p=seg(t,20.22,20.62);$('w1x').style.opacity=p;$('w1x').style.transform=`scale(${1.6-.6*eb(p)})`;pop($('w2'),t,21.82,.3,30);pop($('w9'),t,24.36,.3,30);pop($('w8'),t,25.16,.3,20);}
+ let c=null;for(const x of CAP)if(t>=x[0])c=x;const ce=$('cap');
+ if(c&&c[1]&&t<L[4]){ce.innerHTML=c[1];const q=seg(t,c[0],c[0]+.14);ce.style.opacity=t<0.01?1:q;ce.style.transform=`translateY(${(1-eo(q))*24}px) scale(${.92+.08*eb(q)})`;}else ce.style.opacity=0;
+}
+window.renderA=async t=>{render(t);await drawHero(t);};
+</script>
