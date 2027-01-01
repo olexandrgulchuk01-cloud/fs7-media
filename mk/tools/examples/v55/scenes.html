@@ -1,0 +1,66 @@
+<style>
+#bg{background:#0D0D11!important}.bgi{display:none}
+#cap{left:40px!important;right:40px;width:auto!important;top:1120px!important;text-align:center;font-size:74px!important;line-height:1.1}
+#cap b{color:#fff;padding:0 10px;border:3px solid #A3E635;border-radius:10px;background:rgba(163,230,53,.14);box-shadow:0 0 24px rgba(163,230,53,.35)}
+.G{position:absolute;opacity:0}
+.card{position:absolute;border-radius:22px;background:rgba(20,22,28,.94);border:1.5px solid rgba(163,230,53,.35);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 40px rgba(163,230,53,.06);color:#e9eee6;font-family:Inter,sans-serif;overflow:hidden}
+.wt{height:62px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid rgba(255,255,255,.07);font:800 24px Montserrat;color:#cfe}
+.dt{display:flex;gap:8px}.dt i{width:13px;height:13px;border-radius:50%;background:#ff5f57}.dt i:nth-child(2){background:#febc2e}.dt i:nth-child(3){background:#28c840}
+.chip{position:absolute;padding:8px 18px;border-radius:999px;font:800 26px Montserrat;background:rgba(20,24,20,.95);border:2px solid #A3E635;color:#A3E635;box-shadow:0 0 24px rgba(163,230,53,.3);white-space:nowrap}
+.chip.r{border-color:#ff4d4d;color:#ff6b6b;box-shadow:0 0 24px rgba(255,77,77,.3)}
+.neo{color:#A3E635;text-shadow:0 0 16px rgba(163,230,53,.5)}.red{color:#ff5a5a}
+.vc{position:absolute;width:300px;height:118px;border-radius:16px;background:#f3f1ea;color:#1c1c1c;padding:14px 16px;box-shadow:0 14px 30px rgba(0,0,0,.5);font-family:Inter}
+.vc .t{font:900 24px Montserrat}.vc .s{font:700 18px Inter;color:#666;margin-top:4px}.vc .m{font:900 22px Montserrat;color:#1d7a45;margin-top:6px}
+.gr{position:absolute;right:12px;top:12px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:900 28px Montserrat;color:#fff}
+.mini{position:absolute;width:34px;height:22px;border-radius:5px;background:#e9e6de;opacity:0}
+.bar{height:16px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;flex:1}.bar b{display:block;height:100%;width:0;background:linear-gradient(90deg,#7cc52a,#A3E635);border-radius:8px}
+.row{display:flex;align-items:center;gap:14px;font:700 22px Inter;color:#cde;margin:9px 0}
+.ln{stroke:#A3E635;stroke-width:3;fill:none;filter:drop-shadow(0 0 6px rgba(163,230,53,.7))}
+</style>
+<svg id="lines" width="1080" height="1920" style="position:absolute;left:0;top:0;z-index:4;pointer-events:none"><path id="pl1" class="ln" d=""/><circle id="pd1" r="9" fill="#A3E635" opacity="0"/></svg>
+<div class="sc" id="s1">
+ <div id="grid1" style="position:absolute;left:90px;top:220px;width:900px;height:560px"></div>
+ <div class="chip" id="cnt1" style="left:340px;top:140px;font-size:40px;opacity:0">0 вакансій</div>
+ <div class="card G" id="cl1" style="left:240px;top:730px;width:600px;height:190px"><div class="wt"><div class="dt"><i></i><i></i><i></i></div><span style="color:#e2703a">✳</span> Claude<span style="margin-left:auto;font:700 20px Inter;color:#8a9">оцінюю…</span></div><div id="gs1" style="display:flex;gap:10px;padding:22px"></div></div>
+ <div class="vc G" id="hero1" style="left:390px;top:330px;transform-origin:center"><div class="t">Product Designer</div><div class="s">Remote · full-time</div><div class="m">$4 500</div><div class="gr" style="background:#555">?</div></div>
+</div>
+<div class="sc" id="s2">
+ <div class="card G" id="gh2" style="left:90px;top:150px;width:900px;height:250px"><div class="wt">🐙 github.com / career-ops-hq / career-ops</div><div style="display:flex;align-items:center;gap:28px;padding:30px"><div style="font:900 80px Montserrat" class="neo">★ <span id="st2">0</span></div><div><div class="chip" id="mit2" style="position:static;opacity:0">MIT · безкоштовно</div></div></div></div>
+ <div class="card G" id="tm2" style="left:90px;top:450px;width:900px;height:250px"><div class="wt"><div class="dt"><i></i><i></i><i></i></div>Terminal · Claude Code</div><pre id="tx2" style="margin:0;padding:24px 28px;font:700 30px/1.5 'Courier New',monospace;color:#A3E635;white-space:pre-wrap"></pre></div>
+ <div class="vc G" id="hero2" style="left:390px;top:760px"><div class="t">Product Designer</div><div class="s">Remote · full-time</div><div class="m">$4 500</div><div class="gr" style="background:#555">?</div></div>
+ <div class="chip G" id="lk2" style="left:420px;top:900px">🔗 jobs…/designer</div>
+</div>
+<div class="sc" id="s3">
+ <div class="vc" id="hero3" style="left:90px;top:150px;width:900px;height:130px"><div class="t" style="font-size:34px">Product Designer</div><div class="s" style="font-size:22px">Remote · full-time · $4 500</div><div class="gr" id="gr3" style="width:96px;height:96px;font-size:60px;background:#444;top:16px;right:18px">?</div></div>
+ <div class="card G" id="cr3" style="left:90px;top:310px;width:900px;height:470px"><div class="wt">10 критеріїв</div><div id="rows3" style="padding:14px 26px"></div></div>
+ <div id="af3" style="position:absolute;left:170px;top:810px;display:flex;gap:16px;opacity:0"></div>
+ <div id="bad3"></div>
+</div>
+<div class="sc" id="s4">
+ <div class="card G" id="cv4" style="left:90px;top:150px;width:520px;height:560px"><div class="wt">📄 Резюме</div><div id="cvl4" style="padding:20px 24px"></div></div>
+ <div class="chip G" id="pdf4" style="left:420px;top:130px;background:#d93025;border-color:#d93025;color:#fff;font-size:34px">PDF ✓</div>
+ <div class="card G" id="lt4" style="left:640px;top:240px;width:350px;height:300px"><div class="wt">✉ Супровідний</div><div style="padding:18px 20px;font:600 20px/1.5 Inter;color:#bcd">Добрий день!<br>Мій досвід у…<br>Готовий почати…</div></div>
+ <div class="card G" id="tb4" style="left:90px;top:740px;width:900px;height:300px"><div class="wt">📊 Трекер заявок</div><div id="tr4" style="padding:10px 24px"></div></div>
+</div>
+<div class="sc" id="s5">
+ <div class="card G" id="wow5" style="left:190px;top:330px;width:700px;height:300px;text-align:center;border-color:#A3E635"><div style="font-size:110px;margin-top:30px">🔥</div><div style="font:900 50px Montserrat" class="neo">найкрутіше</div></div><div id="glow5" style="position:absolute;left:240px;top:150px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(163,230,53,.25),transparent 65%);opacity:0"></div>
+ <svg id="rad5" width="900" height="600" style="position:absolute;left:90px;top:140px;opacity:0"></svg>
+ <div class="chip" id="cc5" style="left:390px;top:140px;font-size:34px;opacity:0">0 компаній</div>
+ <div class="card G" id="nt5" style="left:140px;top:760px;width:800px;height:280px"><div class="wt">☀ 08:00 · нові вакансії</div><div id="nl5" style="padding:10px 24px"></div></div>
+</div>
+<div class="sc" id="s6">
+ <div class="card G" id="fm6" style="left:140px;top:200px;width:800px;height:520px"><div class="wt">Заявка · Product Designer</div><div style="padding:24px 30px">
+  <div class="row">Імʼя <span style="margin-left:auto;color:#fff">✓ заповнено</span></div><div class="row">Резюме.pdf <span style="margin-left:auto;color:#fff">✓ додано</span></div><div class="row">Супровідний <span style="margin-left:auto;color:#fff">✓ додано</span></div>
+  <div id="btn6" style="margin:40px auto 0;width:420px;height:96px;border-radius:20px;background:#333;display:grid;place-items:center;font:900 38px Montserrat;color:#aaa">🔒 Відправити</div></div></div>
+ <div id="hand6" style="position:absolute;left:640px;top:720px;font-size:90px;opacity:0">👆</div>
+ <div class="chip G" id="you6" style="left:330px;top:120px;font-size:34px">кнопку тиснеш ти</div>
+ <div id="stk6"></div>
+ <div class="chip" id="cv6" style="left:360px;top:760px;font-size:44px;opacity:0">0 резюме</div>
+ <div class="card G" id="of6" style="left:240px;top:880px;width:600px;height:150px;border-color:#A3E635"><div style="padding:30px;text-align:center;font:900 52px Montserrat" class="neo">✓ Оффер</div></div>
+</div>
+<div class="sc" id="s7">
+ <div class="card G" id="cm7" style="left:120px;top:200px;width:840px;height:180px"><div style="display:flex;align-items:center;gap:22px;padding:28px"><div style="width:80px;height:80px;border-radius:50%;background:#444"></div><div><div style="font:700 24px Inter;color:#9ab">Коментарі</div><div style="font:900 60px Montserrat">РОБОТА</div></div><div style="margin-left:auto;font-size:56px;color:#ff4d6d">♥</div></div></div>
+ <div class="card G" id="dm7" style="left:120px;top:540px;width:840px;height:180px"><div style="display:flex;align-items:center;gap:22px;padding:28px"><div style="width:80px;height:80px;border-radius:50%;background:#A3E635"></div><div><div style="font:700 24px Inter;color:#9ab">Директ</div><div style="font:900 44px Montserrat" class="neo">📄 інструкція</div></div></div></div>
+ <div class="chip G" id="tg7" style="left:250px;top:800px;font-size:38px;border-color:#2aabee;color:#8fd3ff">✈ t.me/misterkeys_ai</div>
+ <div class="chip G" id="sh7" style="left:300px;top:890px;font-size:30px;border-color:#ffd27a;color:#ffd27a">посилання в шапці профілю</div>
+</div>

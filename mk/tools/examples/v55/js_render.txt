@@ -1,0 +1,48 @@
+function render(t){
+ $('dots').style.transform=`translateY(${(t*10)%44}px)`;
+ const N=L.length;for(let n=0;n<N;n++){const b=$('prog').children[n].firstChild;const a=L[n],e=n+1<N?L[n+1]:END;b.style.width=(seg(t,a,e)*100)+'%';}
+ const vis=(id,a,b)=>{const el=$(id);const i=a==0?1:seg(t,a,a+.1),o=1-seg(t,b-.08,b);el.style.opacity=(t>=a&&t<b)?Math.min(i,o):0;el.style.transform=`translateY(${(1-eo(i))*60}px)`;};
+ for(let n=0;n<N;n++)vis('s'+(n+1),L[n],n+1<N?L[n+1]:END+1);
+ let z=1+.01*Math.sin(t*1.3);for(const c of L.slice(1)){if(t>=c&&t<c+.25)z+=.05*(1-eo(seg(t,c,c+.25)));}
+ $('cam').style.transform=`scale(${z})`;$('flash').style.opacity=0;
+ liveBG(t);
+ const P=(id,a,d=.25,dy=30)=>pop($(id),t,a,d,dy);
+ const out=(id,a,d=.2)=>{const e=$(id);e.style.opacity=Math.min(+e.style.opacity||0,1-seg(t,a,a+d));};
+ const line=(x1,y1,x2,y2,a,b)=>{const p=$('pl1'),d=$('pd1');if(t<a||t>b){p.setAttribute('d','');d.setAttribute('opacity',0);return;}const q=eo(seg(t,a,a+.35));const mx=(x1+x2)/2,my=Math.min(y1,y2)-120;p.setAttribute('d',`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`);p.style.strokeDasharray=2000;p.style.strokeDashoffset=2000*(1-q);const u=seg(t,a+.2,a+.8);const ix=(1-u)*(1-u)*x1+2*(1-u)*u*mx+u*u*x2,iy=(1-u)*(1-u)*y1+2*(1-u)*u*my+u*u*y2;d.setAttribute('cx',ix);d.setAttribute('cy',iy);d.setAttribute('opacity',u>0&&u<1?1:0);};
+ /* S1 0–5.3: 740 вакансій → Claude оцінює → герой */
+ {const n=Math.floor(180*eo(seg(t,0,1.3)));for(let i=0;i<180;i++){const e=$('m1_'+i);e.style.opacity=i<n?(t>3.66?1-seg(t,3.66,4.0):1):0;if(t>1.9&&i<n){const gi=(i*7)%4;e.style.background=t>1.9+i*.01?['#2bb673','#7cc52a','#e5322d','#2bb673'][gi]:'#e9e6de';}}
+  $('cnt1').style.opacity=seg(t,0,.2)*(1-seg(t,3.66,3.9));$('cnt1').textContent=fmt(740*eo(seg(t,0,1.3)))+' вакансій';
+  P('cl1',1.52,.3,40);for(let i=0;i<8;i++)P('g1_'+i,1.9+i*.18,.2,10);out('cl1',3.66);
+  P('hero1',3.66,.35,0);const h=$('hero1');if(t>3.66)h.style.transform+=` scale(${1+.5*eb(seg(t,3.66,4.0))})`;}
+ /* S2 5.3–13.42: GitHub, зірки, плагін, посилання */
+ {P('gh2',5.35);$('st2').textContent=(Math.round(85*eo(seg(t,7.1,8.0))))+'k';P('mit2',9.1,.25,10);
+  P('tm2',9.84);const C='> claude\n> /career-ops https://jobs…/designer';$('tx2').textContent=C.slice(0,Math.floor(seg(t,10.3,12.3)*C.length));
+  P('hero2',11.0);P('lk2',11.86,.2,10);if(t>12.32){const u=eo(seg(t,12.32,12.75));$('lk2').style.transform=`translate(${u*-60}px,${u*-330}px) scale(${1-u*.5})`;$('lk2').style.opacity=1-seg(t,12.6,12.8);}
+  line(540,760,540,620,12.2,13.3);}
+ /* S3 13.42–19.86: 10 критеріїв → A → слабкі F */
+ {P('cr3',13.5);for(let i=0;i<10;i++){const a=14.2+i*.24;P('r3_'+i,a,.18,10);$('b3_'+i).style.width=(seg(t,a,a+.4)*[92,85,100,80,74,88,70,82,90,78][i])+'%';}
+  const g=$('gr3');const gA=t>17.4;g.textContent=gA?'A':'?';g.style.background=gA?'#2bb673':'#444';g.style.transform=`scale(${gA?1.35-.35*eb(seg(t,17.4,17.7)):1})`;g.style.boxShadow=gA?'0 0 40px rgba(43,182,115,.8)':'';
+  $('af3').style.opacity=seg(t,16.8,17.1);['A','B','C','D','E','F'].forEach((c,i)=>{const e=$('af3_'+c);const on=(c=='A'&&t>17.4)||(c=='F'&&t>17.92);e.style.background=on?(c=='A'?'#2bb673':'#e5322d'):'#2a2d35';e.style.transform=`scale(${on?1.15:1})`;});
+  for(let i=0;i<3;i++){const a=18.46+i*.2;P('bd3_'+i,a,.2,20);const e=$('bd3_'+i);if(t>19.2){const u=seg(t,19.2,19.7);e.style.transform=`translateY(${u*300}px) rotate(${u*(i-1)*25}deg)`;e.style.opacity=1-u;}}}
+ /* S4 19.86–28.02: резюме переписується, PDF, лист, трекер */
+ {P('cv4',19.9);for(let i=0;i<5;i++){const a=20.9+i*.24,u=seg(t,a,a+.2);const r=$('cv4_'+i);r.querySelector('.o').style.opacity=1-u;r.querySelector('.n').style.opacity=u;}
+  P('pdf4',22.88,.25,0);if(t>22.88)$('pdf4').style.transform+=` rotate(-8deg) scale(${1.4-.4*eb(seg(t,22.88,23.15))})`;P('lt4',23.52,.3,40);
+  P('tb4',24.9);for(let i=0;i<4;i++)P('t4_'+i,25.4+i*.45,.2,10);}
+ /* S5 28.02–34.42: найкрутіше → радар компаній → ранкові нові */
+ {P('wow5',28.1,.3,20);out('wow5',29.75);$('glow5').style.opacity=seg(t,28.02,28.5)*(0.6+.4*Math.sin(t*5));$('rad5').style.opacity=seg(t,29.9,30.2);
+  const sw=$('sw5');const a=(t-29.9)*2.5;sw.setAttribute('x2',450+Math.sin(a)*270);sw.setAttribute('y2',300-Math.cos(a)*270);
+  for(let i=0;i<12;i++){const e=$('co5_'+i);e.setAttribute('opacity',seg(t,30.1+i*.12,30.3+i*.12));}
+  $('cc5').style.opacity=seg(t,30.8,31.0);$('cc5').textContent=Math.round(45*eo(seg(t,30.8,31.9)))+'+ компаній';
+  P('nt5',32.36);for(let i=0;i<3;i++)P('n5_'+i,32.9+i*.35,.2,10);}
+ /* S6 34.42–42: кнопку тиснеш ти → 100 резюме → оффер */
+ {P('fm6',34.5);P('you6',35.5,.25,10);const b=$('btn6');const cl=t>37.36;b.style.background=cl?'#2bb673':'#333';b.style.color=cl?'#fff':'#aaa';b.textContent=cl?'✓ Відправлено':(t>36.64?'Відправити':'🔒 Відправити');b.style.transform=`scale(${t>37.3&&t<37.5?.92:1})`;
+  $('hand6').style.opacity=seg(t,36.64,36.8)*(1-seg(t,37.9,38.1));$('hand6').style.transform=`translate(${(1-eo(seg(t,36.64,37.3)))*120}px,${(1-eo(seg(t,36.64,37.3)))*120-150}px)`;
+  out('fm6',38.1);out('you6',38.1);for(let i=0;i<8;i++)P('s6_'+i,38.3+i*.1,.18,20);$('cv6').style.opacity=seg(t,38.9,39.1);$('cv6').textContent=Math.round(100*eo(seg(t,38.94,40.2)))+'+ резюме';
+  P('of6',40.92,.3,30);if(t>40.92)$('of6').style.boxShadow=`0 0 ${40+30*Math.sin(t*6)}px rgba(163,230,53,.5)`;}
+ /* S7 42–END: коментар → директ → Telegram */
+ {P('cm7',42.0);P('dm7',43.82);line(540,380,540,540,43.2,44.6);P('tg7',45.04,.25,20);P('sh7',46.3,.25,20);}
+ let c=null;for(const x of CAP)if(t>=x[0])c=x;const ce=$('cap');
+ if(c&&c[1]){ce.innerHTML=c[1];const q=seg(t,c[0],c[0]+.1);ce.style.opacity=q;ce.style.transform=`translateY(${(1-eo(q))*18}px) scale(${.94+.06*eb(q)})`;}else ce.style.opacity=0;
+}
+window.renderA=async t=>{render(t);await drawHero(t);};
+</script>

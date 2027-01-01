@@ -1,0 +1,22 @@
+window.HR=1.25;
+let TL=null;
+const fmt=v=>Math.round(v).toLocaleString('uk-UA').replace(/\u00a0/g,' ');
+const GR=['A','B','F','A','C','F','B','A'],GC={A:'#2bb673',B:'#7cc52a',C:'#d9a400',F:'#e5322d'};
+const CRIT=['Зарплата','Стек і навички','Віддалено','Рівень','Компанія','Ріст','Графік','Команда','Культура','Ризики'];
+const TR=[['Product Designer · Remote','Подано','#A3E635'],['UX Lead · Berlin','Співбесіда','#7dd3fc'],['Designer · Kyiv','Відмова','#ff6b6b'],['Product · Warsaw','Подано','#A3E635']];
+const CO=['Stripe','Notion','Figma','Linear','Vercel','Canva','Miro','Revolut','Grammarly','Spotify','Airbnb','Shopify'];
+const NEW=[['Senior Designer · Notion','A'],['UX Designer · Miro','B'],['Product Designer · Linear','A']];
+(function(){const pr=$('prog');while(pr.children.length>L.length)pr.removeChild(pr.lastChild);
+ const g=$('grid1');for(let i=0;i<180;i++){const x=(i%15)*60,y=Math.floor(i/15)*46;g.insertAdjacentHTML('beforeend',`<div class="mini" id="m1_${i}" style="left:${x}px;top:${y}px"></div>`);}
+ const gs=$('gs1');GR.forEach((c,i)=>gs.insertAdjacentHTML('beforeend',`<div id="g1_${i}" style="width:58px;height:58px;border-radius:12px;display:grid;place-items:center;font:900 30px Montserrat;color:#fff;background:${GC[c]};opacity:0">${c}</div>`));
+ const rw=$('rows3');CRIT.forEach((c,i)=>rw.insertAdjacentHTML('beforeend',`<div class="row" id="r3_${i}" style="opacity:0"><span style="width:250px">${c}</span><div class="bar"><b id="b3_${i}"></b></div></div>`));
+ const af=$('af3');['A','B','C','D','E','F'].forEach(c=>af.insertAdjacentHTML('beforeend',`<div id="af3_${c}" style="width:100px;height:100px;border-radius:20px;display:grid;place-items:center;font:900 52px Montserrat;color:#fff;background:#2a2d35;border:2px solid #3a3f4a">${c}</div>`));
+ const bd=$('bad3');[['Junior · $900','F'],['Офіс 6/1','F'],['Без зарплати','F']].forEach((v,i)=>bd.insertAdjacentHTML('beforeend',`<div class="vc" id="bd3_${i}" style="left:${110+i*300}px;top:930px;width:270px;opacity:0"><div class="t" style="font-size:20px">${v[0]}</div><div class="gr" style="background:#e5322d">F</div></div>`));
+ const cv=$('cvl4');['Досвід: 5 років','Figma, прототипи','UX-дослідження','Дизайн-системи','Англійська B2'].forEach((v,i)=>cv.insertAdjacentHTML('beforeend',`<div id="cv4_${i}" style="font:700 24px Inter;color:#cde;margin:14px 0;position:relative"><span class="o">${v}</span><span class="n" style="position:absolute;left:0;top:0;color:#A3E635;opacity:0">${['5 років продуктового дизайну','Figma · 40+ прототипів','20 UX-інтервʼю','Дизайн-система на 300 компонентів','Англійська B2, презентації'][i]}</span></div>`));
+ const tr=$('tr4');TR.forEach((r,i)=>tr.insertAdjacentHTML('beforeend',`<div class="row" id="t4_${i}" style="opacity:0"><span>${r[0]}</span><span style="margin-left:auto;font-weight:900;color:${r[2]}">${r[1]}</span></div>`));
+ let sv='<circle cx="450" cy="300" r="90" class="ln" opacity=".5"/><circle cx="450" cy="300" r="180" class="ln" opacity=".3"/><circle cx="450" cy="300" r="270" class="ln" opacity=".18"/><line id="sw5" x1="450" y1="300" x2="450" y2="30" class="ln"/>';
+ CO.forEach((c,i)=>{const a=i/CO.length*6.283,r=120+(i%3)*75,x=450+Math.cos(a)*r,y=300+Math.sin(a)*r*.9;sv+=`<g id="co5_${i}" opacity="0"><circle cx="${x}" cy="${y}" r="10" fill="#A3E635"/><text x="${x+16}" y="${y+8}" fill="#cfe" font-family="Montserrat" font-weight="800" font-size="22">${c}</text></g>`;});
+ $('rad5').innerHTML=sv;
+ const nl=$('nl5');NEW.forEach((v,i)=>nl.insertAdjacentHTML('beforeend',`<div class="row" id="n5_${i}" style="opacity:0"><span>🆕 ${v[0]}</span><span style="margin-left:auto;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:#fff;font:900 24px Montserrat;background:${GC[v[1]]}">${v[1]}</span></div>`));
+ const st=$('stk6');for(let i=0;i<8;i++)st.insertAdjacentHTML('beforeend',`<div class="vc" id="s6_${i}" style="left:${250+i*60}px;top:${420-i*14}px;width:200px;height:260px;opacity:0;transform:rotate(${(i-4)*4}deg)"><div class="t" style="font-size:18px">Резюме</div><div class="s">під вакансію</div></div>`);
+})();
